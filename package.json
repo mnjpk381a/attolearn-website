@@ -1,0 +1,63 @@
+{
+  "name": "attolearn",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../scripts/dev-with-new-website.mjs",
+    "dev:standalone": "next dev",
+    "build": "next build",
+    "deploy": "npm run build && pm2 restart attolearn --update-env",
+    "start": "next start --port 382",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "test:seo": "npm run build && node --test tests/seo.test.mjs",
+    "test:pricing": "node --test tests/pricing.test.mjs",
+    "pricing:import": "node scripts/import-pricing.mjs"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@hookform/resolvers": "^5.2.2",
+    "axios": "^1.13.5",
+    "clsx": "^2.1.1",
+    "cookies-next": "^6.1.1",
+    "framer-motion": "^12.34.2",
+    "katex": "^0.16.45",
+    "lucide-react": "^0.563.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.71.1",
+    "react-hot-toast": "^2.6.0",
+    "react-icons": "^5.5.0",
+    "react-katex": "^3.1.0",
+    "react-select": "^5.10.2",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/react-icons": "^3.0.0",
+    "@types/react-katex": "^3.0.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "3.8.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

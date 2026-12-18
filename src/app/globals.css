@@ -1,0 +1,1516 @@
+@import "tailwindcss" source("../../");
+@import "katex/dist/katex.min.css";
+
+/* --------------------------
+   Global Font
+--------------------------- */
+
+* {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700 !important;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.public-site .contact-support-label,
+.public-site .contact-support-label strong {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 900 !important;
+}
+
+.public-site .contact-jump-link,
+.public-site .contact-jump-link span {
+  font-weight: 800 !important;
+}
+
+.public-site .about-page .about-strong {
+  font-weight: 700 !important;
+}
+
+.public-site .partners-page .partners-strong {
+  font-weight: 800 !important;
+}
+
+.public-site .partners-page {
+  color: #143440;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.public-site .partners-page .partners-hero {
+  background: radial-gradient(ellipse at 88% 12%, #b9e8db 0, transparent 52%),
+    radial-gradient(ellipse at 9% 96%, #fff0c9 0, transparent 45%), #e7f6f1 !important;
+}
+
+.public-site .partners-page .partners-hero-heading {
+  font-size: clamp(2.6rem, 5.6vw, 4.85rem) !important;
+  line-height: 1.01 !important;
+  letter-spacing: -0.062em;
+  max-width: 13ch;
+}
+
+#partners-page h1,
+#partners-page h2,
+#partners-page h3 {
+  font-weight: 700 !important;
+}
+
+#partners-page h2,
+#partners-page h3 {
+  color: #143440 !important;
+}
+
+#partners-page svg text {
+  font-weight: 750 !important;
+}
+
+.public-site .partners-page .partners-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.public-site .partners-page h2 {
+  font-size: clamp(1.75rem, 4vw, 2.85rem) !important;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: #143440 !important;
+}
+
+.public-site .partners-page h3 {
+  font-size: 1.18rem !important;
+  line-height: 1.22;
+  color: #143440 !important;
+}
+
+.public-site .partners-page .partners-card p {
+  color: #35515c;
+  font-size: 0.94rem;
+}
+
+.public-site .partners-page .partners-lead {
+  color: #35515c;
+  font-size: 1.12rem;
+}
+
+.public-site .partners-page .partners-quiet {
+  color: #35515c;
+  font-size: 0.88rem;
+}
+
+.public-site .partners-page .partners-button {
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.public-site .partners-page .partners-audiences .partners-card {
+  background: linear-gradient(160deg, #f1faf6, white 60%);
+}
+
+.public-site .partners-page .partners-audiences .partners-card:nth-child(2) {
+  background: linear-gradient(160deg, #fff7e2, white 60%);
+}
+
+.public-site .partners-page .partners-audiences .partners-card:nth-child(3) {
+  background: linear-gradient(160deg, #f4eefc, white 60%);
+}
+
+.public-site .partners-page .partners-audiences .partners-card:nth-child(4) {
+  background: linear-gradient(160deg, #eaf6ff, white 60%);
+}
+
+.public-site .partners-page .partners-badge {
+  color: #135749;
+  background: #def2eb;
+}
+
+.public-site .partners-page .partners-card:nth-child(2) .partners-badge {
+  background: #fff0c3;
+  color: #6e4e18;
+}
+
+.public-site .partners-page .partners-card:nth-child(3) .partners-badge {
+  background: #eee4fa;
+  color: #5a3b8a;
+}
+
+.public-site .partners-page .partners-card:nth-child(4) .partners-badge {
+  background: #dceffc;
+  color: #275976;
+}
+
+.public-site .partners-page .partners-option {
+  background: linear-gradient(158deg, #f0faf6, white 62%);
+}
+
+.public-site .partners-page .partners-option-gold {
+  background: linear-gradient(158deg, #fff8e8, white 62%);
+}
+
+.public-site .partners-page .partners-option-iris {
+  background: linear-gradient(158deg, #f8f2ff, white 62%);
+}
+
+.public-site .partners-page .partners-option-icon {
+  background: #d8f0e8;
+  color: #176858;
+}
+
+.public-site .partners-page .partners-option-gold .partners-option-icon {
+  background: #ffeab6;
+  color: #835b11;
+}
+
+.public-site .partners-page .partners-option-iris .partners-option-icon {
+  background: #ece0ff;
+  color: #624297;
+}
+
+.public-site .partners-page .partners-steps li:nth-child(2) {
+  background: #f5eefc;
+  border-color: #b49adf;
+}
+
+.public-site .partners-page .partners-steps li:nth-child(3) {
+  background: #fff7e3;
+  border-color: #ddb967;
+}
+
+.public-site .partners-page .partners-field {
+  display: grid;
+  gap: 5px;
+  font-weight: 700 !important;
+}
+
+.public-site .about-page .about-hero {
+  background: radial-gradient(ellipse at 88% 12%, #b9e8db 0, transparent 52%),
+    radial-gradient(ellipse at 9% 96%, #fff0c9 0, transparent 45%), #e7f6f1 !important;
+}
+
+.public-site .about-page .about-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.public-site .about-page .about-hero-art::before,
+.public-site .about-page .about-hero-art::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.public-site .about-page .about-hero-art::before {
+  width: 190px;
+  height: 190px;
+  top: -72px;
+  right: -42px;
+  background: #fff1c8;
+}
+
+.public-site .about-page .about-hero-art::after {
+  width: 140px;
+  height: 140px;
+  bottom: -72px;
+  left: -35px;
+  background: #86d5c2;
+}
+
+@media (max-width: 767px) {
+  .public-site .about-page .about-hero-art img {
+    max-height: 240px;
+  }
+}
+
+/* Public-page heading palette: every non-Hero content heading uses teal.
+   Explicit white-on-dark headings and UI mockups retain their contrast. */
+:is(
+    .public-site > section:not(:first-child),
+    .public-site > :is(main, div) > section:not(:first-child)
+  )
+  :is(h1, h2, h3, h4, h5, h6):not(.ui-mockup *, .text-white, .text-white *) {
+  color: #075f68 !important;
+}
+
+:is(
+    .public-site > section:not(:first-child),
+    .public-site > :is(main, div) > section:not(:first-child)
+  )
+  :is(h1, h2, h3, h4, h5, h6):not(.ui-mockup *, .text-white, .text-white *)
+  :is(span, strong, em) {
+  color: inherit !important;
+}
+/* Shared page alignment and balanced text/media splits. */
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+  }
+
+  .content-split {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .content-split-media {
+    width: 100%;
+    max-width: 35rem;
+  }
+
+  @media (min-width: 40rem) {
+    .site-container {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .site-container {
+      padding-inline: 1.5rem;
+    }
+
+    .content-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .content-split-media-right {
+      justify-self: end;
+    }
+
+    .content-split-media-left {
+      justify-self: start;
+    }
+  }
+}
+.why-page .editorial-heading {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* --------------------------
+   Custom Heights
+--------------------------- */
+
+@layer utilities {
+  .h-130 {
+    height: 32.5rem;
+  }
+
+  .h-145 {
+    height: 36.25rem;
+  }
+
+  .h-155 {
+    height: 38.75rem;
+  }
+}
+
+/* --------------------------
+   Print Settings
+--------------------------- */
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* --------------------------
+   Animation Root
+--------------------------- */
+
+:root {
+  --duration: 16s;
+}
+
+/* --------------------------
+   Drift Background
+--------------------------- */
+
+.banner-drift {
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(255, 255, 255, 0.08),
+      transparent 55%
+    );
+  opacity: 0.25;
+  animation: drift var(--duration) linear infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2.5%, -1.5%, 0) scale(1.015);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* --------------------------
+   Slides
+--------------------------- */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  z-index: 1;
+  opacity: 0;
+  animation-duration: var(--duration);
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.slide > div {
+  height: 100%;
+  width: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.s1 {
+  animation-name: s1;
+}
+
+.s2 {
+  animation-name: s2;
+}
+
+.s3 {
+  animation-name: s3;
+}
+
+.s4 {
+  animation-name: s4;
+}
+
+@keyframes s1 {
+  0% {
+    opacity: 1;
+  }
+
+  24.99% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes s2 {
+  0% {
+    opacity: 0;
+  }
+
+  24.99% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  49.99% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes s3 {
+  0% {
+    opacity: 0;
+  }
+
+  49.99% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  74.99% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes s4 {
+  0% {
+    opacity: 0;
+  }
+
+  74.99% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  99.99% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------
+   Step Badge
+--------------------------- */
+
+.step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 118, 110, 0.95);
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+/* --------------------------
+   Step Label
+--------------------------- */
+
+.step-label {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(13, 80, 86, 1);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* --------------------------
+   Image Area
+--------------------------- */
+
+.slide-media {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+}
+
+.slide-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.slide img {
+  filter: none;
+}
+
+/* --------------------------
+   Cursor
+--------------------------- */
+
+.cursor {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  z-index: 7;
+  left: 18%;
+  top: 68%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  animation: cursorMove var(--duration) linear infinite;
+}
+
+.cursor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cursor svg path {
+  fill: #f2a824 !important;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(242, 168, 36, 0.95);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  animation: clickPulse var(--duration) linear infinite;
+}
+
+.cursor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(242, 168, 36, 0.22);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  animation: clickRipple var(--duration) linear infinite;
+}
+
+/* --------------------------
+   Cursor Movement
+--------------------------- */
+
+@keyframes cursorMove {
+  0% {
+    transform: translate(calc(-50% + 150px), calc(-50% - 80px));
+  }
+
+  25% {
+    transform: translate(calc(-50% + 220px), calc(-50% - 50px));
+  }
+
+  50% {
+    transform: translate(calc(-50% + 210px), calc(-50% - 90px));
+  }
+
+  75% {
+    transform: translate(calc(-50% + 165px), calc(-50% - 65px));
+  }
+
+  100% {
+    transform: translate(calc(-50% + 165px), calc(-50% - 65px));
+  }
+}
+
+/* --------------------------
+   Click Pulse
+--------------------------- */
+
+@keyframes clickPulse {
+  0%,
+  23%,
+  25%,
+  48%,
+  50%,
+  73%,
+  75%,
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  24.8% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+
+  49% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  49.8% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+
+  74% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  74.8% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+
+  99% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  99.8% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+/* --------------------------
+   Click Ripple
+--------------------------- */
+
+@keyframes clickRipple {
+  0%,
+  23%,
+  25%,
+  48%,
+  50%,
+  73%,
+  75%,
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  24.1% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  24.95% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.2);
+  }
+
+  49.1% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  49.95% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.2);
+  }
+
+  74.1% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  74.95% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.2);
+  }
+
+  99.1% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  99.95% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.2);
+  }
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  min-width: 100%;
+  animation: marquee 18s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Public prototype typography — matches the live website scale */
+.schools-page,
+.tutors-page,
+.tuition-centres-page,
+.why-page {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.schools-page *,
+.tutors-page *,
+.tuition-centres-page *,
+.why-page * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page)
+  .text-\[10px\] {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page)
+  .text-\[11px\] {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-xs {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-sm {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-base {
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-lg {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-xl {
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-2xl {
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-3xl {
+  font-size: clamp(30px, 3vw, 35px);
+  line-height: 1.2;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-4xl {
+  font-size: clamp(36px, 4vw, 42px);
+  line-height: 1.15;
+}
+
+:is(.schools-page, .tutors-page, .tuition-centres-page, .why-page) .text-5xl {
+  font-size: clamp(42px, 5vw, 52px);
+  line-height: 1.12;
+}
+
+.tutors-page h1 {
+  font-size: clamp(42px, 5vw, 52px) !important;
+  line-height: 1.12 !important;
+}
+
+/* --------------------------
+   Public Site Design Rhythm
+--------------------------- */
+
+.public-site {
+  --public-section-space: 3rem;
+  --public-heading-color: #075f68;
+  --public-body-color: #475569;
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.public-site .pricing-final-cta {
+  padding-block: 0 !important;
+}
+
+.public-site .section-block-gap {
+  margin-top: var(--public-section-space) !important;
+}
+
+@media (min-width: 40rem) {
+  .public-site {
+    --public-section-space: 3.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .public-site {
+    --public-section-space: 4rem;
+  }
+}
+
+@media (min-width: 96rem) {
+  .public-site {
+    --public-section-space: 4.5rem;
+  }
+}
+
+/* Give every regular top-level content section one responsive vertical rhythm.
+   The first section remains the page Hero; single-section pages are included. */
+:is(
+  .public-site > section:not(:first-child),
+  .public-site > :is(main, div) > section:not(:first-child),
+  .public-site > section:only-child,
+  .public-site > :is(main, div) > section:only-child
+) {
+  margin-block: 0 !important;
+  padding-block: var(--public-section-space) !important;
+}
+
+.public-site :is(h1, h2, h3, h4, h5, h6):not(.ui-mockup *) {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+.public-site > main > section.pricing-final-cta {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.public-site h1:not(.ui-mockup *) {
+  font-size: clamp(2.625rem, 5vw, 3.625rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.public-site h2:not(.ui-mockup *) {
+  font-size: clamp(2rem, 3.4vw, 2.625rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.public-site h2.evidence-heading {
+  font-size: clamp(1.375rem, 2.4vw, 2rem) !important;
+  text-wrap: nowrap !important;
+  white-space: nowrap;
+}
+
+.public-site h3:not(.ui-mockup *) {
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.public-site h4:not(.ui-mockup *),
+.public-site h5:not(.ui-mockup *),
+.public-site h6:not(.ui-mockup *) {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+.public-site p:not(.ui-mockup *) {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+.public-site :is(button, a) {
+  line-height: 1.35;
+}
+
+@media (max-width: 39.999rem) {
+  .public-site {
+    --public-section-space: 3rem;
+  }
+
+  .public-site h1:not(.ui-mockup *) {
+    font-size: clamp(2.25rem, 11vw, 2.75rem) !important;
+  }
+
+  .public-site h2:not(.ui-mockup *) {
+    font-size: clamp(1.75rem, 8vw, 2.125rem) !important;
+  }
+}
+
+/* Desktop hero artwork shares the header's 80rem container and 1.5rem gutters.
+   Keep decorative section backgrounds full width and artwork inside the menu. */
+@media (min-width: 80rem) {
+  .public-site .menu-aligned-hero-art {
+    left: max(1.5rem, calc((100% - 77rem) / 2));
+    right: max(1.5rem, calc((100% - 77rem) / 2));
+    width: auto;
+    max-width: none;
+  }
+
+  .public-site .menu-aligned-hero-art.hero-art-side {
+    left: auto;
+    width: 47.74rem;
+  }
+
+  .public-site .menu-aligned-hero-art.hero-art-wide {
+    left: auto;
+    width: 55.44rem;
+  }
+}
+
+/* Home Education hero intentionally uses the larger reference scale. */
+.public-site .home-education-hero h1 {
+  font-size: clamp(2.25rem, 3.35vw, 2.875rem) !important;
+  line-height: 1.08 !important;
+}
+
+.public-site .home-education-hero > div > div > p:not(:first-child) {
+  font-size: 1rem !important;
+  line-height: 1.6875rem !important;
+}
+
+.public-site .home-platform-hero h1 {
+  font-size: clamp(2.625rem, 4vw, 3.125rem) !important;
+  line-height: 1.04 !important;
+}
+
+/* Families Hero follows its reference artwork's dedicated type scale. */
+.public-site .families-hero h1 {
+  font-size: clamp(2.25rem, 2.85vw, 3rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.public-site .families-hero h1 ~ p {
+  font-size: 1.0625rem !important;
+  line-height: 2rem !important;
+}
+
+.public-site .families-hero .site-container > div > p:first-child {
+  font-size: 0.875rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Match every editorial text/media split to the Families page typography.
+   Only the copy column is targeted, so image overlays and UI mockups keep
+   their purpose-built compact type. */
+.public-site
+  section:not(:first-child)
+  .content-split
+  > :not(.content-split-media)
+  :is(h2, h3),
+.public-site
+  section:not(:first-child)
+  :is(
+    [class*="grid-cols-2"]:has(> :nth-child(2):last-child):has(img),
+    [class*="grid-cols-["]:has(> :nth-child(2):last-child):has(img)
+  )
+  > :not(:has(img))
+  :is(h2, h3),
+.public-site
+  section:not(:first-child):is(
+    [class*="grid-cols-2"]:has(> :nth-child(2):last-child):has(img),
+    [class*="grid-cols-["]:has(> :nth-child(2):last-child):has(img)
+  )
+  > :not(:has(img))
+  :is(h2, h3) {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.public-site
+  section:not(:first-child)
+  .content-split
+  > :not(.content-split-media)
+  p,
+.public-site
+  section:not(:first-child)
+  :is(
+    [class*="grid-cols-2"]:has(> :nth-child(2):last-child):has(img),
+    [class*="grid-cols-["]:has(> :nth-child(2):last-child):has(img)
+  )
+  > :not(:has(img))
+  p,
+.public-site
+  section:not(:first-child):is(
+    [class*="grid-cols-2"]:has(> :nth-child(2):last-child):has(img),
+    [class*="grid-cols-["]:has(> :nth-child(2):last-child):has(img)
+  )
+  > :not(:has(img))
+  p {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.75rem !important;
+}
+/* Home Education curriculum feature mirrors the reference's wider visual
+   and compact, centered editorial proportions. */
+.public-site .home-education-curriculum .curriculum-split {
+  width: 100%;
+  max-width: 80rem;
+}
+
+.public-site
+  .home-education-curriculum
+  .curriculum-split
+  > :not(.content-split-media)
+  > h2 {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.public-site
+  .home-education-curriculum
+  .curriculum-split
+  > :not(.content-split-media)
+  > p:not(:first-child) {
+  font-size: 0.9375rem !important;
+  line-height: 1.75rem !important;
+}
+
+.public-site .home-education-curriculum .content-split-media {
+  width: 100%;
+  max-width: 40rem;
+}
+
+@media (min-width: 64rem) {
+  .public-site .home-education-curriculum .curriculum-split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 3.5rem;
+  }
+}
+/* Tuition Centres Hero follows the supplied reference's compact left copy
+   while remaining aligned to the shared site/header container. */
+.public-site .tuition-centres-hero-copy h1 {
+  font-size: clamp(2.25rem, 3.35vw, 2.875rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.public-site .tuition-centres-hero-copy > p:first-child {
+  font-size: 0.75rem !important;
+  line-height: 1.35 !important;
+}
+
+.public-site .tuition-centres-hero-copy h1 + p {
+  max-width: 25rem;
+  font-size: 0.875rem !important;
+  line-height: 1.75rem !important;
+}
+
+@media (min-width: 64rem) {
+  .public-site .tuition-centres-hero-copy {
+    padding-top: 1.75rem;
+  }
+}
+/* Tuition Centres tutor-coordination feature uses the reference's wider
+   visual, focused copy column, and generous editorial separation. */
+.public-site .tuition-tutor-coordination .tutor-coordination-split {
+  width: 100%;
+}
+
+.public-site .tuition-tutor-coordination .content-split-media {
+  width: 100%;
+  max-width: 39.25rem;
+}
+
+.public-site
+  .tuition-tutor-coordination
+  .tutor-coordination-split
+  > :not(.content-split-media)
+  > p:not(:first-child) {
+  max-width: 29rem;
+}
+
+@media (min-width: 64rem) {
+  .public-site .tuition-tutor-coordination .tutor-coordination-split {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(4.5rem, 7vw, 7rem);
+  }
+}
+.public-site .tuition-tutor-coordination li > span:first-child {
+  border-color: #146f78;
+  background: #146f78;
+  color: #ffffff;
+}
+
+@media (min-width: 64rem) {
+  .public-site .tuition-tutor-coordination .content-split-media {
+    transform: translateY(1rem);
+  }
+}
+
+/* Tuition Centres family-permissions feature mirrors the reference's broad
+   landscape visual, compact overlay, and vertically balanced copy column. */
+.public-site .tuition-tutor-coordination .family-permissions-split {
+  width: 100%;
+}
+
+.public-site
+  .tuition-tutor-coordination
+  .family-permissions-split
+  .content-split-media {
+  max-width: 41rem;
+}
+
+.public-site .tuition-tutor-coordination .family-permissions-copy {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.public-site
+  .tuition-tutor-coordination
+  .family-permissions-copy
+  > p:not(:first-child) {
+  max-width: 31rem;
+}
+
+.public-site .tuition-tutor-coordination .family-permissions-copy li {
+  margin-top: 0.7rem;
+}
+
+.public-site
+  .tuition-tutor-coordination
+  .family-permissions-copy
+  li
+  > span:first-child {
+  border-color: #146f78;
+  background: #146f78;
+  color: #ffffff;
+}
+
+@media (min-width: 64rem) {
+  .public-site .tuition-tutor-coordination .family-permissions-split {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(5.5rem, 8vw, 7.5rem);
+  }
+
+  .public-site .tuition-tutor-coordination .family-permissions-copy {
+    justify-self: end;
+  }
+
+  .public-site
+    .tuition-tutor-coordination
+    .family-permissions-split
+    .content-split-media {
+    transform: none;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .public-site
+    .tuition-tutor-coordination
+    .family-permissions-split
+    .content-split-media {
+    height: 22rem;
+  }
+
+  .public-site .tuition-tutor-coordination .family-permissions-card {
+    left: 1rem;
+    width: min(17rem, calc(100% - 2rem));
+  }
+}
+
+/* Schools availability notice uses a compact headline and a wider copy
+   measure so its hierarchy matches the intended horizontal card layout. */
+.public-site .schools-availability .schools-availability-copy > h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+  white-space: nowrap;
+}
+
+.public-site
+  .schools-availability
+  .schools-availability-copy
+  > p:not(:last-child) {
+  max-width: 44rem;
+  font-size: 0.875rem !important;
+  line-height: 1.5rem !important;
+}
+
+@media (max-width: 47.999rem) {
+  .public-site .schools-availability .schools-availability-copy > h2 {
+    white-space: normal;
+  }
+}
+/* Shared responsive safety layer for all public routes. */
+.public-site {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.public-site :where(section, article, div, nav, main) {
+  min-width: 0;
+}
+
+.public-site .content-split-media {
+  max-width: 100%;
+}
+
+/* Generated editorial images include a pale matte in the bitmap itself.
+   Crop that matte and let the website render one clean, transparent frame. */
+.public-site .content-split-media:has(> img[src*="-generated"]) {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: transparent !important;
+}
+
+.public-site .content-split-media > img[src*="-generated"] {
+  object-fit: cover !important;
+  transform: scale(1.05);
+  transform-origin: center;
+}
+
+.public-site .split-section-copy > :is(h2, h3) {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.public-site .split-section-copy > p:not(:first-child) {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.75rem !important;
+}
+
+@media (max-width: 39.999rem) {
+  .public-site :where(section, article) {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Adaptive Learning hero typography matches the supplied compact reference scale. */
+.public-site .adaptive-learning-hero h1,
+.public-site .adaptive-learning-hero .adaptive-hero-accent {
+  font-size: clamp(2.25rem, 3vw, 2.875rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+}
+/* Adaptive Learning development cards use the supplied reference scale. */
+.public-site .learning-development-card h3 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  line-height: 1.5rem !important;
+  color: #146b6d;
+}
+/* Adaptive Learning CTA matches the reference banner scale. */
+.public-site .adaptive-learning-cta h2 {
+  font-size: 2.875rem !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
+}
+.public-site .adaptive-learning-cta p {
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 39.999rem) {
+  .public-site .adaptive-learning-cta {
+    height: auto;
+    min-height: 31rem;
+  }
+  .public-site .adaptive-learning-cta h2 {
+    font-size: 2.125rem !important;
+  }
+  .public-site .adaptive-learning-cta p {
+    font-size: 0.9375rem !important;
+  }
+}
+/* Adaptive Learning closing CTA reference scale. */
+.public-site .adaptive-final-cta h2 {
+  font-size: 3.625rem !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.035em !important;
+}
+.public-site .adaptive-final-cta p {
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 39.999rem) {
+  .public-site .adaptive-final-cta {
+    height: 24rem;
+  }
+  .public-site .adaptive-final-cta h2 {
+    font-size: 2.5rem !important;
+  }
+  .public-site .adaptive-final-cta p {
+    font-size: 1rem !important;
+  }
+}
+
+/* Preserve the complete Adaptive Learning hero artwork on ultra-wide displays. */
+@media (min-width: 100rem) {
+  .public-site .adaptive-learning-hero {
+    height: calc(100vh - 5rem);
+    min-height: 44rem;
+    max-height: 53.75rem;
+  }
+  .public-site .adaptive-learning-hero .adaptive-hero-image {
+    object-fit: contain !important;
+    object-position: right center !important;
+  }
+  .public-site .adaptive-learning-hero > .relative {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Pricing intro is designed to fit with country actions in one desktop viewport. */
+.public-site .pricing-hero h1 {
+  font-size: 2.625rem !important;
+  font-weight: 800 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.025em !important;
+}
+.public-site .pricing-hero p {
+  font-size: 0.875rem !important;
+  line-height: 1.45 !important;
+}
+@media (max-width: 39.999rem) {
+  .public-site .pricing-hero {
+    height: auto;
+    min-height: 0;
+  }
+  .public-site .pricing-hero h1 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Tutors hero: keep browser-rendered evidence cards crisp and reference-sized. */
+.tutors-page .tutors-hero-title {
+  font-size: clamp(40px, 3.4vw, 46px) !important;
+  line-height: 1.04 !important;
+}
+
+.tutors-page .hero-evidence-cards p {
+  font-size: 9px !important;
+  line-height: 1.3 !important;
+}
+
+.tutors-page .hero-evidence-cards b {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.tutors-page .hero-evidence-cards .text-lg {
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+}
+
+.public-site h2.community-reach-heading {
+  font-size: clamp(2rem, 3.4vw, 2.625rem) !important;
+  font-weight: 900 !important;
+  text-wrap: nowrap !important;
+  white-space: nowrap;
+}
+
+.public-site p.community-reach-stat {
+  font-size: clamp(2.25rem, 3vw, 2.5rem) !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+.public-site p.home-hero-description {
+  font-weight: 600 !important;
+}
+
+.public-site h2.home-education-pathway-heading {
+  font-size: 1.5rem !important;
+  text-wrap: nowrap !important;
+  white-space: nowrap;
+}
+
+.public-site h2.home-education-structure-heading {
+  font-size: 2rem !important;
+  text-wrap: nowrap !important;
+  white-space: nowrap;
+}
+
+.public-site h2.home-education-evidence-heading {
+  font-size: 2rem !important;
+  text-wrap: nowrap !important;
+  white-space: nowrap;
+}
+/* Keep Why AttoLearn dimension titles bold despite the shared paragraph reset. */
+#learning-dimensions h3.why-dimension-title {
+  max-width: 7.5rem;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  white-space: normal !important;
+}
+
+
+
+
+

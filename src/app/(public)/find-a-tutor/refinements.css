@@ -1,0 +1,26 @@
+.public-site > .ft-page > section.ft-end {
+  padding: 21px 0 !important;
+  margin: 0 !important;
+}
+.ft-end .ft-wrap {
+  align-items: center;
+  gap: 9px 22px;
+}
+.ft-end strong {
+  font-weight: 850;
+}
+.ft-empty .ft-btn {
+  margin-top: 4px;
+}
+.ft-concept-footer {
+  border-top: 1px solid var(--ft-line);
+  padding: 16px 0;
+  color: var(--ft-muted);
+  font-size: .88rem;
+}
+.ft-concept-footer .ft-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 9px 22px;
+}

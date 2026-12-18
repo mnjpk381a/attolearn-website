@@ -1,0 +1,39 @@
+#download-app-page { color:#10243d; background:#fff; font:16px/1.57 ui-sans-serif,system-ui,sans-serif; }
+#download-app-page * { box-sizing:border-box; }
+#download-app-page :is(h1,h2,h3,p) { margin:0; }
+#download-app-page :is(h1,h2,h3) { font-weight:700!important; }
+#download-app-page h1 { font-size:1.875rem!important; line-height:1.2; letter-spacing:-.025em; max-width:13ch; color:#10243d!important; margin:.1em 0 .28em; }
+#download-app-page h2 { font-size:1.5rem!important; line-height:1.2; letter-spacing:-.025em; color:#075f68!important; margin-bottom:.4rem; }
+#download-app-page h3 { font-size:1.125rem!important; color:#075f68!important; margin-bottom:.2rem; }
+#download-app-page a { color:#075f68; }
+#download-app-page a:focus-visible { outline:3px solid #a85b00; outline-offset:4px; }
+.app-wrap { width:min(1080px,calc(100% - 36px)); margin-inline:auto; }
+.app-hero { background:linear-gradient(125deg,#fff8e3,#ebf8f3 70%); padding:clamp(26px,5vw,63px) 0; }
+.app-layout { display:grid; grid-template-columns:1.14fr .86fr; gap:clamp(14px,4vw,46px); align-items:center; }
+.app-hero-copy { transform:translateY(-20px); }
+#download-app-page p.app-tag { color:#087e82; letter-spacing:.1em; font-size:.75rem!important; text-transform:uppercase; font-weight:900!important; margin-bottom:.5rem!important; }
+.app-muted { color:#375162; }
+.app-market,.app-suggestion { margin-top:10px!important; color:#375162; font-size:.875rem; }
+.app-stores { display:grid; gap:9px; margin:1rem 0; }
+.app-store { display:flex; align-items:center; gap:12px; min-height:61px; line-height:1.32; padding:9px 13px; border-radius:11px; border:1px solid #bcd7d4; }
+.app-store :is(strong,small) { display:block; }
+.app-store strong { font-weight:700!important; }
+.app-store small { font-size:.78rem; margin-top:3px; }
+.app-store-icon { flex:0 0 27px; width:27px; height:27px; }
+#download-app-page .app-store-play { background:#f7fbfc; color:#344558; }
+.app-store-unavailable { background:#f7fbfc; color:#344558; }
+.app-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+#download-app-page .app-action { display:inline-flex; min-height:45px; align-items:center; border-radius:8px; padding:7px 14px; background:#ffbd20; color:#10243d; text-decoration:none; font-size:.875rem; font-weight:700!important; }
+#download-app-page .app-web { background:#fff; border:1px solid #087e82; color:#075f68; }
+.app-text-link { font-size:.875rem; text-underline-offset:3px; }
+.app-small { font-size:.875rem; margin-top:10px!important; }
+.app-card { background:#fff; border:1px solid #d6e6e7; border-radius:18px; padding:clamp(16px,3vw,25px); box-shadow:0 8px 28px #10243d0d; }
+.app-device { text-align:center; }
+.app-scene { display:block; width:100%; height:auto; max-height:220px; margin:0 auto 12px; }
+.app-qr { display:block; width:177px; max-width:50%; margin:8px auto; padding:2px; background:#fff; }
+.app-qr img { display:block; width:100%; height:auto; image-rendering:pixelated; }
+.app-details { padding:36px 0; }
+.app-strip { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.app-strip p { margin-top:.4rem!important; }
+@media (min-width:640px) { #download-app-page h1 { font-size:2.25rem!important; } }
+@media (max-width:720px) { .app-layout,.app-strip { grid-template-columns:minmax(0,1fr); } .app-device { margin-top:3px; } .app-scene { max-height:185px; } }

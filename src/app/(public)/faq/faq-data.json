@@ -1,0 +1,386 @@
+{
+  "heroPhoto": {
+    "src": "/images/faq/faq-photo-1.jpg",
+    "alt": "A parent and child work together at a kitchen table"
+  },
+  "sections": [
+    {
+      "id": "families",
+      "title": "Families & home educators",
+      "description": "Set up learning at home",
+      "photo": null,
+      "items": [
+        {
+          "id": "family-start",
+          "question": "How do I start free?",
+          "answer": "A parent or guardian creates the account, adds a learner and starts practice on Free Starter. You don’t need a card to start. <a href=\"https://al.attolearn.com/signup?role=parent\">Start free as a parent or guardian</a>."
+        },
+        {
+          "id": "home-education",
+          "question": "Do I need a different account for home education?",
+          "answer": "No. Use the same Family account whether your child learns at home or attends school. <a href=\"/home-education\">See how it works for home education</a>."
+        },
+        {
+          "id": "curriculum",
+          "question": "Which curriculum, years and subjects can my child practise?",
+          "answer": "Check what is available for your learner when you set up the account. Where a local curriculum is not available, AttoLearn can offer the Australian Curriculum (ACARA) with Australian year-level labels. ACARA is not a claim of alignment to your local syllabus."
+        },
+        {
+          "id": "progress",
+          "question": "How can I see what my child understands?",
+          "answer": "Use the parent progress view to see which skills are developing, which have been mastered and what to practise next. Mastery is a picture of understanding, not just a score. <a href=\"/adaptive-learning\">How adaptive practice works</a>."
+        },
+        {
+          "id": "family-goal",
+          "question": "Can I create a learning goal from a school report or another document?",
+          "answer": "Yes. You can create a goal by choosing topics or by using an uploaded document as a starting point. Review the suggested goal before assigning it to your learner."
+        },
+        {
+          "id": "family-tutor",
+          "question": "Can I find a tutor through AttoLearn?",
+          "answer": "Yes. Browse tutor profiles and moderated reviews. You decide whom to contact and whether to approve a link to your child."
+        },
+        {
+          "id": "family-reward",
+          "question": "Can I see my child’s rewards or manage Marketplace access?",
+          "answer": "Yes. <a href=\"#reward-parent\">See what parents can view and control</a>."
+        },
+        {
+          "id": "family-exams",
+          "question": "Can I make a revision paper for my child?",
+          "answer": "Yes. <a href=\"#paper-print\">See how to generate, download or print a paper with a separate answer key</a>."
+        }
+      ]
+    },
+    {
+      "id": "learners",
+      "title": "Learners",
+      "description": "Sign in, practise and get help",
+      "photo": null,
+      "items": [
+        {
+          "id": "learner-login",
+          "question": "How do I sign in as a learner?",
+          "answer": "Your parent or guardian sets up your learner profile. Then sign in with your own learner login. If it doesn’t work, ask your parent or guardian for help. <a href=\"https://al.attolearn.com/\">Open AttoLearn</a>."
+        },
+        {
+          "id": "learner-stuck",
+          "question": "What if I get stuck on a question?",
+          "answer": "Read the question again and try a hint when one is available. If you still need help, ask your parent, tutor or teacher."
+        },
+        {
+          "id": "learner-next",
+          "question": "How do I know what to practise next?",
+          "answer": "Start with the next practice step suggested for you, or open practice assigned by an adult who supports your learning. The recommendation helps you choose; it doesn’t lock other topics."
+        },
+        {
+          "id": "learner-social",
+          "question": "Can I invite or connect with friends in AttoLearn?",
+          "answer": "No. Learner accounts aren’t for sending invitations, chatting with friends or viewing public learner profiles."
+        },
+        {
+          "id": "choose-topic",
+          "question": "Can I choose a topic instead of Today’s Best Step?",
+          "answer": "Yes. Today’s Best Step is a recommendation. You can choose an available subject, topic or subtopic, or open practice an adult assigned to you."
+        },
+        {
+          "id": "session-resume",
+          "question": "Can I pause practice and pick it up later?",
+          "answer": "Yes. You can resume an interrupted session rather than start again."
+        },
+        {
+          "id": "foundations",
+          "question": "What if the practice assumes something I haven’t learned yet?",
+          "answer": "You can revisit an earlier-year foundation, then return to the original practice. Your starting point can differ from your enrolled year."
+        },
+        {
+          "id": "practice-tools",
+          "question": "Where do I find examples, explanations or videos?",
+          "answer": "Open the lesson reader for illustrated explanations and step-by-step solved examples. Watch an approved lesson video where it’s available for the topic, then try practice."
+        },
+        {
+          "id": "profile-avatar",
+          "question": "Can I change my learner profile picture?",
+          "answer": "Yes. You can personalise your profile by choosing an approved avatar."
+        },
+        {
+          "id": "try-before",
+          "question": "Can I try one question before joining?",
+          "answer": "Yes. A sample lets you try the practice experience before creating an account. On the website, look for Try a sample question."
+        }
+      ]
+    },
+    {
+      "id": "tutors",
+      "title": "Independent tutors",
+      "description": "Join, link a learner and assign practice",
+      "photo": null,
+      "items": [
+        {
+          "id": "tutor-free",
+          "question": "Can I join as a tutor without booking a demo?",
+          "answer": "Yes. Join directly from the <a href=\"/tutors\">Tutors page</a>. The Free Tutor package is for one learner. Check your plan options before adding more."
+        },
+        {
+          "id": "tutor-link",
+          "question": "How do I link a learner to my tutor account?",
+          "answer": "Send the parent or guardian a request. This can be for linking an existing learner or for approving an account and link for a new learner. The parent or guardian must accept before you get access. <a href=\"#remove-access\">See how access can be removed</a>."
+        },
+        {
+          "id": "tutor-practice",
+          "question": "Can I set practice between lessons?",
+          "answer": "Yes. After a learner is linked, assign practice and use the completed results to decide what to revisit in the next lesson."
+        },
+        {
+          "id": "tutor-homework",
+          "question": "Can I set homework with a due date and see who completed it?",
+          "answer": "Yes. Assign practice or revision to approved learners, set a due date and check their completed work before the next lesson."
+        },
+        {
+          "id": "tutor-level",
+          "question": "Can I see or adjust a learner’s starting level?",
+          "answer": "With the right access, you can review the learner’s starting point and adjust it when appropriate. This changes where practice starts, not the learner’s enrolled year."
+        },
+        {
+          "id": "tutor-profile",
+          "question": "What can I show on my tutor profile?",
+          "answer": "You can publish a tutor profile and add a video introduction. Parents can view moderated profiles and reviews."
+        },
+        {
+          "id": "tutor-notes",
+          "question": "Can I leave notes or recognise a learner’s effort?",
+          "answer": "Yes. You can record learning notes and give a learner personal recognition. <a href=\"#reward-tutor\">Tutor recognition is separate from system Awards and Stars</a>."
+        }
+      ]
+    },
+    {
+      "id": "centres",
+      "title": "Tuition centres",
+      "description": "Set up teachers, learners and access",
+      "photo": null,
+      "items": [
+        {
+          "id": "centre-free",
+          "question": "What is included in the free Tuition Centre package?",
+          "answer": "The Free Tuition Centre package is for two learners and two teachers. <a href=\"/tuition-centres\">See the Tuition Centres page</a> for the self-serve starting point."
+        },
+        {
+          "id": "centre-link",
+          "question": "Who approves access to a learner?",
+          "answer": "The parent or guardian approves the link. A centre can request access to an existing learner or request approval to create and link an account for a new learner. <a href=\"#remove-access\">See the shared access rules</a>."
+        },
+        {
+          "id": "centre-school",
+          "question": "Is this the same as AttoCampus?",
+          "answer": "No. AttoLearn is for learning and practice. For school administration, attendance, timetables and fees, see <a href=\"https://www.attocampus.com/\">AttoCampus</a>."
+        },
+        {
+          "id": "centre-group",
+          "question": "Can I assign the same practice to a group?",
+          "answer": "Yes. Set up groups, assign common practice, and review completed work by learner or group where your permissions allow."
+        },
+        {
+          "id": "centre-staff",
+          "question": "Can a teacher see every learner in the centre?",
+          "answer": "No. Workspace teachers see the learners they’re authorised to work with. Owners and authorised managers can assign teachers to learners and change those assignments."
+        },
+        {
+          "id": "other-centres",
+          "question": "Can I manage more than one tuition centre from one account?",
+          "answer": "Yes. An owner or authorised manager can switch between centres from the same sign-in. Each centre keeps its own learners, records and permissions."
+        },
+        {
+          "id": "centre-awards",
+          "question": "Can my centre use its own awards?",
+          "answer": "Yes. Workspace owners can manage templates for learners, staff or both. Authorised staff use them within their assigned scope."
+        }
+      ]
+    },
+    {
+      "id": "home-schooling",
+      "title": "Home Schooling",
+      "description": "Plan the term, gather evidence and prepare reports",
+      "photo": {
+        "src": "/images/faq/faq-photo-2.jpg",
+        "alt": "Hands organise work samples and drawings in a home learning portfolio"
+      },
+      "items": [
+        {
+          "id": "home-plan",
+          "question": "Can I plan a whole week or term of home learning?",
+          "answer": "Yes. Set up the learner’s Home Education context once, choose topics and working levels, and plan across the week or term. Move work without losing evidence, and see what’s done or left to do."
+        },
+        {
+          "id": "home-evidence",
+          "question": "Can I include work my child did away from AttoLearn?",
+          "answer": "Yes. Add projects, excursions, reading, work samples and observations to the evidence portfolio. AttoLearn keeps these separate from activity it recorded directly."
+        },
+        {
+          "id": "home-tutor",
+          "question": "Can a tutor contribute to our Home Education report?",
+          "answer": "Yes, when you grant permission for the learner, subject and reporting period. You review and approve their contribution; they can’t finalise the report for you."
+        },
+        {
+          "id": "home-report",
+          "question": "Can I edit, export and compare reports?",
+          "answer": "Yes. Select real learning evidence, edit the draft, review and finalise it, then export editable Word. A PDF and evidence pack can accompany the report. Keep prior reports and compare periods without changing finalised history."
+        },
+        {
+          "id": "home-submit",
+          "question": "Does AttoLearn submit the report to the education authority?",
+          "answer": "No. For supported jurisdictions, AttoLearn explains what to prepare and where to submit. You review and submit it yourself and can record that handoff. AttoLearn doesn’t claim the authority accepted it."
+        }
+      ]
+    },
+    {
+      "id": "exams-papers",
+      "title": "Online Exams & Papers",
+      "description": "Create an assessment, print or assign it, then review results",
+      "photo": {
+        "src": "/images/faq/faq-photo-3.jpg",
+        "alt": "A tutor points out part of a printed practice exercise"
+      },
+      "items": [
+        {
+          "id": "exam-create",
+          "question": "Who can create an online exam or printable paper?",
+          "answer": "Parents, tutors and authorised centre staff can choose topics, create and preview an exam or paper, and save or reuse it. Learners open assigned exams or exam-style practice rather than creating assessments."
+        },
+        {
+          "id": "exam-attempt",
+          "question": "How do I assign an online exam and see the result?",
+          "answer": "An authorised adult assigns the exam. The learner opens the assignment, completes it and submits it. Results and feedback are available after marking; authorised adults can review and correct marking."
+        },
+        {
+          "id": "paper-print",
+          "question": "Can I print a paper with a separate answer key?",
+          "answer": "Yes. Choose the paper and answer key in the print options. Download or print them separately, so the learner can work without seeing the answers."
+        },
+        {
+          "id": "exam-share",
+          "question": "Can I share a paper or exam with another adult?",
+          "answer": "Yes. An authorised adult can share reusable material as a PDF or an AttoLearn import link, without sharing the learner’s answers, results or personal details."
+        },
+        {
+          "id": "paper-results",
+          "question": "Can I record results from work done on paper?",
+          "answer": "Yes. An authorised adult can enter paper results. They stay identified as offline evidence."
+        },
+        {
+          "id": "exam-mastery",
+          "question": "Does an exam score change adaptive practice mastery?",
+          "answer": "Exam results and offline evidence are recorded separately from adaptive practice mastery. A one-off exam score isn’t the same as evidence of understanding built up across practice."
+        }
+      ]
+    },
+    {
+      "id": "rewards",
+      "title": "Rewards",
+      "description": "Understand Awards, Stars and parent controls",
+      "photo": null,
+      "items": [
+        {
+          "id": "reward-award",
+          "question": "What is the difference between Awards and Stars?",
+          "answer": "Awards recognise learning milestones. Stars are earned through qualifying learning and go into the learner’s Stars wallet. Recognition isn’t a leaderboard or a comparison with other learners."
+        },
+        {
+          "id": "reward-spend",
+          "question": "How can I use my Stars?",
+          "answer": "Use Stars for approved digital rewards in the Reward Marketplace, where your parent or guardian allows it. Find rewards you already have in My Rewards."
+        },
+        {
+          "id": "reward-parent",
+          "question": "What can a parent see or control?",
+          "answer": "Parents can see their learner’s Awards and reward activity and control Marketplace access and allowed categories. They can’t rewrite system Awards or manually add ordinary Stars."
+        },
+        {
+          "id": "reward-tutor",
+          "question": "Can tutors or tuition centres give rewards?",
+          "answer": "They can give recognition within their role and access. It’s separate from system Awards and Stars. Tutors don’t manage learner wallets or see personal Marketplace purchases."
+        }
+      ]
+    },
+    {
+      "id": "affiliates",
+      "title": "Affiliates",
+      "description": "Check eligibility, referral credit and payouts",
+      "photo": null,
+      "items": [
+        {
+          "id": "affiliate-join",
+          "question": "Can I join only as an Affiliate?",
+          "answer": "Yes, where the programme is available. An eligible adult or authorised organisation representative can join without a paid plan or learner setup. Eligible existing adults can add an Affiliate profile to the same sign-in."
+        },
+        {
+          "id": "affiliate-credit",
+          "question": "Do free signups earn Affiliate commission?",
+          "answer": "No. An eligible referral must make a qualifying payment. Free signups and trials don’t count. Check the Affiliate terms for your country for the rate, hold and payout rules."
+        },
+        {
+          "id": "affiliate-payout",
+          "question": "Where do Affiliates see earnings and request payouts?",
+          "answer": "The Affiliate dashboard shows referral and earnings status. When your available earnings meet the local minimum, request a payout to a verified destination. The Affiliate Programme explains the terms for your country."
+        },
+        {
+          "id": "affiliate-account-switch",
+          "question": "Can I be a parent, tutor or centre manager and an Affiliate?",
+          "answer": "Yes. Eligible adults add an Affiliate profile to the same sign-in and can switch back to their existing workspace. An Affiliate-only account doesn’t require a customer role."
+        },
+        {
+          "id": "affiliate-share-kit",
+          "question": "What can I share as an Affiliate?",
+          "answer": "Use your tracked link, editable email or WhatsApp messages and a flyer with your referral QR. You share them yourself; AttoLearn does not send them automatically."
+        },
+        {
+          "id": "affiliate-referral-report",
+          "question": "Can I see who joined and who paid?",
+          "answer": "Yes. The dashboard separates referred signups, qualifying paying families and earnings. It does not give Affiliates access to learner information."
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "title": "Help for everyone",
+      "description": "App, subscriptions, privacy and support",
+      "photo": null,
+      "items": [
+        {
+          "id": "download",
+          "question": "Where do I download the app?",
+          "answer": "Open <a href=\"/download-the-app\">Download the App</a> for the official options available to you. If there isn’t a store option for your device or country, choose Continue on Web. Sign in with the same account."
+        },
+        {
+          "id": "billing",
+          "question": "How do I choose a plan or manage my subscription?",
+          "answer": "Check <a href=\"/pricing\">Pricing</a> for available plans. Free Starter and a trial are not paid memberships. To manage or cancel a paid subscription, start with the provider you bought it through: AttoLearn on the web, the App Store or Google Play."
+        },
+        {
+          "id": "remove-access",
+          "question": "Can a parent or guardian remove a tutor or centre’s access?",
+          "answer": "Yes. Remove the link in AttoLearn on web or app. Access ends immediately; the tutor or centre does not need to accept the removal."
+        },
+        {
+          "id": "privacy",
+          "question": "How do I get help with privacy or account deletion?",
+          "answer": "Read the <a href=\"/privacypolicy\">Privacy Policy</a>, or contact <a href=\"mailto:support@attolearn.com\">support@attolearn.com</a> for help with an account deletion request. Don’t include a learner’s password."
+        },
+        {
+          "id": "password",
+          "question": "What if I can’t sign in or forgot my password?",
+          "answer": "Use the password-reset option on the sign-in screen for your account. Learners should ask their parent or guardian for help. Never share your password with support."
+        },
+        {
+          "id": "referrals",
+          "question": "Are member referrals and private invitations the same as the Affiliate programme?",
+          "answer": "No. Eligible ordinary referrals earn future bill credit, private Family & Friends invitations follow their own terms, and eligible Affiliates earn commission. The same referral doesn’t earn both an Affiliate commission and ordinary member credit for the same inviter."
+        },
+        {
+          "id": "plan-difference",
+          "question": "What’s the difference between Free Starter, a trial and paid membership?",
+          "answer": "Free Starter is a free plan, not a trial countdown. A trial gives access for a stated period, and paid membership is a subscription you choose. Check <a href=\"/pricing\">Pricing</a> for your role, market and included capacity."
+        }
+      ]
+    }
+  ]
+}

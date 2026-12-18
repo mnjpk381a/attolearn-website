@@ -1,0 +1,53 @@
+#home-schooling-page{color:#10243d;background:white;font:15px/1.58 ui-sans-serif,system-ui,sans-serif}
+#home-schooling-page *{box-sizing:border-box}
+#home-schooling-page :is(a,button):focus-visible{outline:3px solid #a85b00;outline-offset:3px}
+#home-schooling-page a{color:#075f68;text-underline-offset:3px}
+.he-wrap{width:min(1232px,100%);padding-inline:12px;margin-inline:auto}
+@media(min-width:640px){.he-wrap{padding-inline:16px}}
+@media(min-width:1024px){.he-wrap{padding-inline:24px}}
+.he-hero{background:linear-gradient(125deg,#fff8e6,#fff 51%,#e7f6f4);padding:48px 0}
+.he-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
+.he-hero-image{display:block;width:100%;height:auto;max-height:410px;object-fit:contain}
+#home-schooling-page .he-eyebrow{margin:0 0 6px;color:#007381!important;font-size:15px!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase}
+#home-schooling-page h1{margin:0 0 16px;color:#10243d;font-size:46px!important;line-height:1.08;letter-spacing:-.035em;font-weight:700}
+#home-schooling-page h1 span{color:#007381}
+#home-schooling-page h2{margin:0 0 16px;color:#075f68;font-size:30px!important;line-height:1.18;font-weight:700}
+#home-schooling-page h3{margin:0;color:#075f68;font-size:18px!important;line-height:1.3;font-weight:700}
+.he-lead{max-width:54ch;margin:0;color:#344558}
+.he-actions,.he-bottom-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+#home-schooling-page .he-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border-radius:8px;padding:8px 16px;text-decoration:none;font-size:14px;font-weight:700}
+#home-schooling-page .he-primary{background:#ffb315;color:#2c260d;border:1px solid #d99702}
+#home-schooling-page .he-secondary{background:white;color:#075f68;border:1px solid #80aeb2}
+.he-micro{margin:12px 0 0;color:#43525c;font-size:14px}
+.he-journey{padding:52px 0;background:#f1f9f9;border-block:1px solid #dbece9;scroll-margin-top:84px}
+.he-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 27px}
+.he-step-grid article{padding:17px 20px;background:white;border:1px solid #cde4e1;border-radius:14px}
+.he-step-grid h3{margin:10px 0 4px!important}
+.he-step-grid p,.he-annotation p{margin:0;color:#344c56}
+.he-number{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;background:#007381;color:white;font-weight:800;font-size:12px}
+.he-demo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:clamp(14px,3vw,30px);align-items:start;margin:0}
+.he-record{border:1px solid #b8d7d8;border-radius:18px;padding:clamp(13px,2.6vw,25px);background:white;box-shadow:0 10px 30px #186c7310}
+.he-record-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.he-record-head span{border-radius:999px;background:#e7f2f2;padding:4px 9px;color:#075966;font-size:12px;font-weight:700;white-space:nowrap}
+.he-goal{margin:12px 0;padding:9px 10px;border-radius:8px;background:#f3f7f9;color:#254755}
+.he-evidence{list-style:none;margin:0;padding:0}
+.he-evidence li,.he-parent-note{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:start;gap:10px;padding:10px 0;border-top:1px solid #dce9e8}
+.he-evidence p,.he-parent-note p{margin:3px 0 0;color:#3a505a;font-size:14px}
+.he-parent-note{margin-top:6px;border:1px solid #c3dfd9;border-radius:10px;background:#e9f6f3;padding:11px}
+.he-gap{margin:12px 0 0;padding:8px 11px;border-radius:8px;background:#fff4d9;font-size:14px}
+.he-annotation{padding:15px 0}
+.he-annotation ol{padding-left:22px;color:#344c56}
+.he-annotation li{margin-bottom:12px}
+.he-demo-note{margin-top:14px!important;font-size:13px}
+.he-bottom-actions>a:not(.he-button){font-weight:700}
+.he-lesson{margin:19px auto 23px;padding:17px 19px;border:1px solid #cde2de;border-left:4px solid #007381;border-radius:12px;background:#f2faf8;color:#102e39}
+.he-lesson h3{margin:0 0 7px!important;color:#075966!important;font-size:18px!important}
+.he-lesson .he-eyebrow{margin:0 0 4px}
+.he-lesson p:not(.he-eyebrow){margin:0 0 8px;color:#3d5360}
+.he-lesson .he-lesson-action{margin-top:5px!important}
+.he-lesson-action>span{display:inline-block;color:#075966;font-weight:750!important;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.25;white-space:nowrap}
+.he-lesson-action small{font-size:15px;color:#3d5360}
+@media(max-width:760px){.he-hero{padding:30px 0}.he-hero-grid,.he-demo{grid-template-columns:1fr}.he-hero-image{max-height:260px}.he-step-grid{grid-template-columns:1fr}.he-journey{padding:36px 0}.he-annotation{padding:0}}
+@media(max-width:1023px){#home-schooling-page h1{font-size:44px!important}}
+@media(max-width:639px){#home-schooling-page h1{font-size:36px!important}#home-schooling-page h2{font-size:24px!important}}
+@media(max-width:480px){.he-actions .he-button{width:100%}}

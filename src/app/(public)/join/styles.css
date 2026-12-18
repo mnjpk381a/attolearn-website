@@ -1,0 +1,57 @@
+#join-page { color:#10243d; background:#fff; font:16px/1.57 ui-sans-serif,system-ui,sans-serif; }
+#join-page * { box-sizing:border-box; }
+#join-page :is(h1,h2,h3,p,figure) { margin:0; }
+#join-page :is(h1,h2,h3) { font-weight:700!important; }
+#join-page h1 { font-size:2.25rem!important; line-height:1.2; letter-spacing:-.025em; color:#0a233f!important; margin:12px 0!important; }
+#join-page h2 { font-size:1.5rem!important; line-height:1.25; color:#0a233f!important; }
+#join-page h3 { font-size:1.125rem!important; line-height:1.3; color:#075f68!important; }
+#join-page a { color:#075f68; text-underline-offset:3px; }
+#join-page :is(.join-returning,.join-secondary a,.join-guide a) { text-decoration:none; border-bottom:1px solid currentColor; display:inline-block; line-height:1.25; }
+#join-page :is(a,select,input):focus-visible { outline:3px solid #a85b00; outline-offset:3px; }
+.join-wrap { width:min(1232px,100%); padding-inline:12px; margin-inline:auto; }
+@media (min-width:640px) { .join-wrap { padding-inline:16px; } }
+@media (min-width:1024px) { .join-wrap { padding-inline:24px; } }
+.join-hero { background:#e8f4f1 url('/images/homepage/home-hero-background.png') center/cover no-repeat; padding:clamp(28px,5vw,59px) 0 0; overflow:hidden; }
+.join-hero-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:end; gap:14px 28px; }
+.join-hero-layout > div { align-self:center; padding-bottom:clamp(28px,5vw,59px); }
+.join-hero-layout figure { justify-self:end; align-self:end; width:min(100%,345px); transform:translateY(7%); }
+.join-hero-layout img { display:block; width:100%; height:auto; }
+#join-page p.join-eyebrow { font-size:.75rem!important; font-weight:800!important; letter-spacing:.1em; text-transform:uppercase; color:#06656b; margin-bottom:12px!important; }
+#join-page p.join-intro { max-width:58ch; margin:0 0 15px!important; color:#264d55; font-size:1rem!important; }
+.join-returning { display:inline-block; font-weight:750!important; color:#075c65!important; white-space:nowrap; }
+.join-body { padding-block:clamp(27px,6vw,62px); }
+.join-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 18px; margin-bottom:16px; }
+.join-heading p { color:#345a62; }
+.join-roles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.join-role { display:grid; grid-template-rows:auto 1fr auto; min-width:0; padding:clamp(15px,2.4vw,26px); border:1px solid #bdd5d7; border-top:4px solid #0a8189; border-radius:17px; background:#fff; box-shadow:0 5px 18px #1a555312; color:#0a233f; }
+.join-role-affiliate { border-top-color:#c38a13; }
+.join-role-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.join-role-top span { font-size:.76rem; font-weight:750!important; background:#edf7f6; color:#1a5259; border-radius:999px; padding:4px 9px; }
+.join-role-affiliate .join-role-top span { background:#fff3d0; color:#5a430f; }
+.join-role-top :is(img,svg) { display:block; width:74px; height:65px; object-fit:contain; object-position:left center; }
+.join-role-copy { padding:8px 0 14px; }
+#join-page .join-role-copy h3 { font-size:1.125rem!important; margin-bottom:6px; color:#0a233f!important; }
+.join-role-copy p { max-width:45ch; color:#37565d; }
+#join-page .join-role-action { display:inline-flex; align-items:center; justify-content:space-between; gap:8px; width:fit-content; max-width:100%; min-height:42px; padding:7px 10px; border:1px solid #076d75; border-radius:8px; background:#076d75; color:#fff; text-decoration:none; white-space:nowrap; font-size:.875rem; font-weight:800!important; }
+#join-page .join-role-action:hover { background:#04575e; color:#fff; }
+#join-page .join-role-affiliate .join-role-action { background:#fff2cd; color:#45360b; border-color:#d7ab4c; }
+#join-page .join-role-affiliate .join-role-action:hover { background:#ffe39a; color:#45360b; }
+.join-secondary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; border:1px solid #d2e5e5; border-radius:14px; padding:clamp(15px,3.3vw,27px); background:#f1f8f8; color:#133e46; }
+.join-secondary section { min-width:0; }
+#join-page .join-secondary h2 { font-size:1.5rem!important; margin-bottom:6px; }
+.join-secondary p { margin:0 0 7px!important; }
+.join-secondary a { font-weight:750!important; }
+.join-guide { padding:4px 0 23px; margin-top:4px!important; color:#31545a; }
+.join-guide a { font-weight:700!important; }
+.join-affiliate-mode .join-hero { padding:clamp(30px,5vw,62px) 0; }
+.join-affiliate-panel { max-width:640px; border:1px solid #d8e7e8; border-radius:17px; padding:clamp(18px,3vw,28px); }
+.join-affiliate-panel > label,.join-affiliate-panel legend { display:block; font-weight:700!important; margin-bottom:8px; }
+.join-affiliate-panel select { width:100%; border:1px solid #9eb8bf; border-radius:8px; background:#fff; padding:10px; }
+.join-affiliate-panel fieldset { display:flex; flex-wrap:wrap; gap:18px; border:0; margin:20px 0; padding:0; }
+.join-affiliate-panel fieldset label { display:flex; align-items:center; gap:7px; }
+.join-affiliate-panel p { margin-top:12px!important; color:#344558; }
+.join-affiliate-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+#join-page .join-button { display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; border-radius:8px; background:#ffb809; color:#202443; text-decoration:none; font-size:.875rem; font-weight:700!important; }
+#join-page .join-button-light { background:#fff; color:#075f68; border:1px solid #087e82; }
+@media (max-width:600px) { .join-roles,.join-secondary { grid-template-columns:1fr; } .join-role { padding:clamp(14px,2vw,23px); } .join-role-top { justify-content:flex-start; gap:10px; } .join-role-top :is(img,svg) { width:58px; height:50px; } #join-page .join-role-action { width:100%; background:#076d75; color:#fff; border-color:#076d75; } #join-page .join-role-affiliate .join-role-action { background:#fff2cd; color:#45360b; border-color:#d7ab4c; } }
+@media (max-width:620px) { .join-hero-layout { grid-template-columns:minmax(0,1fr) minmax(75px,25%); gap:9px; } #join-page .join-hero h1 { font-size:1.875rem!important; max-width:15ch; } }

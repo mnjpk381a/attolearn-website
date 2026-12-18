@@ -1,0 +1,33 @@
+.safety-page{color:#123344;background:#fff;font-size:16px;line-height:1.6}.safety-page *{box-sizing:border-box}.safety-wrap{width:min(100% - 48px,1232px);margin-inline:auto}.safety-hero{background:linear-gradient(110deg,#d0f1e9,#e3edff);overflow:hidden}.safety-hero-grid{display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:36px;min-height:540px}.safety-eyebrow,.safety-label{font-weight:800;color:#006a70;letter-spacing:.045em}.safety-hero h1{font-size:clamp(36px,4vw,56px);line-height:1.1;letter-spacing:-.035em;margin:14px 0 20px;font-weight:800;color:#092f43}.safety-hero h1 span{color:#006b72}.safety-hero-grid>div>p:not(.safety-eyebrow){font-size:18px;max-width:600px}.safety-hero-image{display:block;width:100%;height:auto;max-height:490px;object-fit:contain}.safety-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.safety-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none}.safety-button.primary{background:#006b77;color:#fff}.safety-button.outline{border:1px solid #006b77;color:#005b67;background:#fff}.safety-index{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:21px;border-bottom:1px solid #cce2e4}.safety-index a,.safety-panels a,.safety-report-box>a:not(.safety-button){color:#006b77;font-weight:700;text-decoration:underline;text-underline-offset:3px}.safety-section{padding-block:72px}.safety-label{margin:0 0 10px}.safety-section h2,.safety-report h2{font-size:clamp(30px,3vw,42px);line-height:1.15;letter-spacing:-.02em;color:#073b4c;margin:0 0 18px;font-weight:800}.safety-intro{max-width:790px;font-size:18px;margin:0 0 30px}.safety-steps,.safety-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.safety-steps article,.safety-roles article,.safety-experience article{border:1px solid #c9e2e4;border-radius:18px;background:#fff;padding:24px}.safety-number{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f9d776;color:#063947;font-weight:800}.safety-steps h3,.safety-panels h3,.safety-experience h3{font-size:21px;line-height:1.25;margin:18px 0 8px;color:#073b4c;font-weight:800}.safety-steps p,.safety-roles p,.safety-experience p{margin:0}.safety-subheading{font-size:25px;margin:42px 0 18px;font-weight:800}.safety-roles article{background:#eef8f6}.safety-roles h4{font-size:18px;margin:0 0 8px;color:#005c66;font-weight:800}.safety-note{margin:20px 0 0}.safety-learning{background:#fff6df}.safety-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}.safety-panels article{border-radius:20px;padding:30px;background:#fff;border:1px solid #eadbb8}.safety-panels .safety-panel-teal{background:#006b77;color:#fff;border-color:#006b77}.safety-panel-label{color:#006a70;font-weight:800;margin:0}.safety-panels h3{margin-top:12px}.safety-panels ol{padding-left:23px}.safety-panels li{margin:0 0 12px}.safety-panel-teal h3,.safety-panel-teal .safety-panel-label{color:#fff}.safety-experience{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.safety-experience article{background:#f0f7f5}.safety-report{background:#d7f0eb;padding-block:70px}.safety-report-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}.safety-report p{max-width:700px}.safety-report-box{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 24px #12334412}.safety-report-box p{margin:20px 0 10px}.safety-report-box p a{font-weight:700;color:#006b77}.safety-policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.safety-policy-grid a{display:flex;flex-direction:column;gap:8px;padding:24px;background:#f4f9f8;border:1px solid #cce2e4;border-radius:16px;text-decoration:none;color:inherit}.safety-policy-grid strong{font-size:20px;color:#005c66}.safety-page a:focus-visible{outline:3px solid #d99300;outline-offset:4px}@media(max-width:900px){.safety-hero-grid{grid-template-columns:1fr;gap:0;padding-block:50px}.safety-hero-image{max-width:560px;margin:auto}.safety-steps,.safety-roles{grid-template-columns:1fr}.safety-experience{grid-template-columns:repeat(2,1fr)}.safety-report-grid{grid-template-columns:1fr}}@media(max-width:640px){.safety-wrap{width:min(100% - 32px,1232px)}.safety-hero-grid{padding-block:38px}.safety-hero-grid>div>p:not(.safety-eyebrow){font-size:16px}.safety-actions{flex-direction:column;align-items:stretch}.safety-section{padding-block:48px}.safety-panels,.safety-experience,.safety-policy-grid{grid-template-columns:1fr}.safety-report{padding-block:48px}.safety-index{gap:10px 16px}.safety-index strong{width:100%}}
+
+/* Match the shared header container and existing public-page typography. */
+.safety-wrap{width:100%;max-width:1232px;padding-inline:12px}
+.safety-hero h1{font-size:30px;line-height:1.25;letter-spacing:-.025em}
+.safety-section h2,.safety-report h2{font-size:24px;line-height:1.3;letter-spacing:normal}
+.safety-subheading{font-size:20px}
+.safety-steps h3,.safety-panels h3,.safety-experience h3{font-size:18px}
+.safety-roles h4{font-size:18px}
+.safety-intro,.safety-hero-grid>div>p:not(.safety-eyebrow){font-size:16px}
+@media(min-width:640px){.safety-wrap{padding-inline:16px}.safety-hero h1{font-size:36px}}
+@media(min-width:1024px){.safety-wrap{padding-inline:24px}}
+@media(max-width:640px){.safety-wrap{width:100%}}
+
+/* Section 02 follows the approved two-card reference layout. */
+.safety-learning{background:#fffcf4;border-block:1px solid #efe4cc}
+.safety-learning .safety-section{padding-block:clamp(32px,5vw,70px)}
+.safety-learning .safety-label{font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+.safety-learning .safety-intro{max-width:68ch;color:#36525b;margin-bottom:22px}
+.safety-panels{gap:16px}
+.safety-panels article{min-width:0;padding:clamp(15px,2.5vw,27px);border:1px solid #cae0da;border-radius:18px;background:#fff}
+.safety-panels .safety-panel-teal{background:#eaf6f1;border-color:#cae0da;color:#15333c}
+.safety-panel-label{display:inline-block;padding:4px 10px;border-radius:99px;background:#ffebbd;color:#543b1b;font-size:13px;font-weight:750;line-height:1.4}
+.safety-panel-teal .safety-panel-label{background:#d4eee4;color:#1e4e48}
+.safety-panels h3,.safety-panels .safety-panel-teal h3{font-size:18px;color:#15333c;margin:10px 0 6px}
+.safety-panels p{margin:6px 0 0}
+.safety-panels ol{margin:10px 0 13px;padding-left:22px}
+.safety-panels li{margin:0}
+.safety-panels li+li{margin-top:7px}
+@media(max-width:900px){.safety-panels{grid-template-columns:1fr}}
+
+.safety-page .safety-label{font-weight:800}
+.safety-page .safety-label strong{font-weight:900!important}
