@@ -7,7 +7,6 @@ import {
   Building2,
   Check,
   GraduationCap,
-  MessageCircle,
   Percent,
   Tag,
   Users,
@@ -20,12 +19,10 @@ import {
   PRICING_COUNTRY_STORAGE_KEY,
   formatPrice,
   getCountryPricing,
-  getFourthChildPrice,
-  getPrivateInvitePricing,
   isPricedCountry,
 } from "@/lib/pricing";
 import { detectCountryCode } from "@/lib/pricing/detect";
-import { FamilySignupLink } from "@/constants/plans";
+import { CentreJoinLink, FamilySignupLink, TutorJoinLink } from "@/constants/plans";
 
 type Audience = "families" | "tutor" | "centre";
 const audiences: { id: Audience; label: string; icon: typeof Users }[] = [
@@ -58,7 +55,7 @@ const smallPrint = [
 ] as const;
 
 export default function PricingPage() {
-  const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY_CODE);
+  const [countryCode, setCountryCode] = useState("OTHER");
   const [audience, setAudience] = useState<Audience>("families");
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">(
     "monthly",
@@ -78,9 +75,9 @@ export default function PricingPage() {
       } catch {
         // Storage can be unavailable (private mode); fall through to detection.
       }
-      if (!isPricedCountry(code)) code = await detectCountryCode();
-      if (!cancelled && !countryChosen.current && isPricedCountry(code)) {
-        setCountryCode(code.toUpperCase());
+      if (!code) code = await detectCountryCode();
+      if (!cancelled && !countryChosen.current) {
+        setCountryCode(isPricedCountry(code) ? code.toUpperCase() : "OTHER");
       }
     }
 
@@ -100,10 +97,10 @@ export default function PricingPage() {
     }
   }
 
-  const pricing = getCountryPricing(countryCode);
-  const price = (amount: number) => formatPrice(pricing.currency, amount);
-  const fourthChild = price(getFourthChildPrice(pricing.code));
-  const privateInvite = getPrivateInvitePricing(pricing.code);
+  const pricing = isPricedCountry(countryCode) ? getCountryPricing(countryCode) : null;
+  const approvedFamily = pricing?.code === DEFAULT_COUNTRY_CODE;
+  const price = (amount: number) => formatPrice(pricing?.currency ?? "AUD", amount);
+  const freeSignup = audience === "families" ? FamilySignupLink : audience === "tutor" ? TutorJoinLink : CentreJoinLink;
   return (
     <main className="overflow-hidden bg-[#fffefb] text-[#092f3d]">
       <section className="pricing-hero relative flex min-h-0 items-center overflow-hidden bg-[#f8fdff] px-4 py-7 text-center sm:min-h-130 sm:py-10 lg:h-110 lg:min-h-0 lg:py-6">
@@ -130,25 +127,16 @@ export default function PricingPage() {
             </span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm font-semibold leading-5 text-[#34445c] sm:mt-4 sm:text-base sm:leading-6">
-            Families pay a household price, not a price per child. Tutors and
-            tuition centres pay for the students they manage. Schools are
-            quoted. Nothing is blended into a single confusing list.
+            Choose a Family, Independent Tutor or Tuition Centre account.
+            Start free, then compare paid plans for your selected country.
           </p>
           <div className="mt-4 flex flex-col justify-center gap-3 sm:mt-5 sm:flex-row sm:gap-4">
             <Link
-              href={FamilySignupLink}
+              href={freeSignup}
               className="inline-flex h-12 min-w-56 items-center justify-center gap-5 rounded-lg bg-linear-to-r from-[#ff9800] to-[#ffb20b] px-8 font-bold text-white shadow-lg shadow-amber-200/50 sm:h-14"
             >
               Start Free <ArrowRight className="h-5 w-5" />
             </Link>
-            {audience !== "families" && (
-              <Link
-                href="/contact"
-                className="inline-flex h-12 min-w-56 items-center justify-center gap-5 rounded-lg border-2 border-[#07949a] bg-white/95 px-8 font-bold text-[#087e82] sm:h-14"
-              >
-                Talk to Sales <MessageCircle className="h-5 w-5" />
-              </Link>
-            )}
           </div>
           <div className="relative -mx-3 mt-4 aspect-4/3 overflow-hidden sm:-mx-4 lg:hidden">
             <Image
@@ -166,7 +154,8 @@ export default function PricingPage() {
         <h2 className="inline-flex items-center gap-4 text-lg font-bold before:h-px before:w-14 before:bg-[#22b9ae] after:h-px after:w-14 after:bg-[#22b9ae]">
           Your country
         </h2>
-        <CountrySelector value={pricing.code} onChange={selectCountry} />
+        <CountrySelector value={countryCode} onChange={selectCountry} />
+        {!pricing && <p className="mt-3 text-sm text-slate-600">Local paid prices are not available for this selection. You can still choose a free account.</p>}
       </section>
 
       <section className="site-container">
@@ -208,8 +197,7 @@ export default function PricingPage() {
                 One plan for the household
               </h2>
               <p className="mt-3 text-base text-slate-600 sm:text-lg">
-                Up to three children included. A fourth child costs{" "}
-                {fourthChild} per month, not four times as much.
+                Free Starter includes one child. {approvedFamily && <>The paid Family base includes up to three children.</>}
               </p>
             </div>
 
@@ -224,7 +212,7 @@ export default function PricingPage() {
                 <p className="text-base text-slate-700">No card required</p>
                 <ul className="mt-6 space-y-4">
                   {[
-                    "Try adaptive learning with your child",
+                    "One child on an ongoing free account",
                     "See how the parent view works",
                     "Limited practice volume",
                     "Upgrade whenever you’re ready",
@@ -240,13 +228,14 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
+                <Link href={FamilySignupLink} className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-[#ffad0b] px-6 font-bold text-[#10243d]">Start Free</Link>
                 <p className="mt-auto border-t border-slate-200 pt-5 text-sm text-slate-600">
                   No card required. Explore the parent experience before you
                   upgrade.
                 </p>
               </article>
 
-              <article className="relative flex min-h-105 flex-col rounded-xl border-2 border-[#f5a000] bg-[#fffdf7] p-7 text-left shadow-[0_8px_24px_rgba(245,160,0,.08)]">
+              {approvedFamily && <article className="relative flex min-h-105 flex-col rounded-xl border-2 border-[#f5a000] bg-[#fffdf7] p-7 text-left shadow-[0_8px_24px_rgba(245,160,0,.08)]">
                 <span className="absolute -top-4 left-7 rounded-full bg-[#f5a000] px-5 py-1.5 text-sm font-bold text-white">
                   Most popular
                 </span>
@@ -257,8 +246,8 @@ export default function PricingPage() {
                   <span className="text-5xl font-extrabold">
                     {price(
                       billingCycle === "monthly"
-                        ? pricing.family.monthly
-                        : pricing.family.annual,
+                        ? pricing!.family.monthly
+                        : pricing!.family.annual,
                     )}
                   </span>
                   <span className="pb-1 text-base">
@@ -267,8 +256,8 @@ export default function PricingPage() {
                 </p>
                 <p className="text-base text-slate-700">
                   {billingCycle === "monthly"
-                    ? `or ${price(pricing.family.annual)} a year — roughly two months free`
-                    : `or ${price(pricing.family.monthly)} per month, billed monthly`}
+                    ? `or ${price(pricing!.family.annual)} a year`
+                    : `or ${price(pricing!.family.monthly)} per month, billed monthly`}
                 </p>
                 <ul className="mt-5 space-y-3">
                   {[
@@ -293,50 +282,11 @@ export default function PricingPage() {
                   Up to 3 children included. Add another child whenever your
                   household needs it.
                 </p>
-              </article>
+                <p className="mt-4 text-sm text-slate-600">Paid checkout is pending verification of the offer, total and renewal terms.</p>
+                <button type="button" disabled className="mt-3 h-11 rounded-lg bg-[#e5eeee] px-5 font-bold text-[#52656b]">Start as a Paid Client</button>
+              </article>}
             </div>
 
-            {privateInvite && (
-              <section
-                aria-labelledby="private-invite-heading"
-                data-testid="private-invite-offer"
-                className="mx-auto mt-6 flex max-w-4xl flex-col gap-5 rounded-xl border-2 border-dashed border-[#0b9698] bg-white p-6 text-left sm:flex-row sm:items-center"
-              >
-                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#e6f6f6] text-[#0b7f87]">
-                  <Percent className="size-8" strokeWidth={2.5} />
-                </span>
-                <div className="flex-1">
-                  <div className="text-xs font-bold uppercase tracking-wide text-[#0b7f87]">
-                    By private invitation only
-                  </div>
-                  <h3
-                    id="private-invite-heading"
-                    className="mt-1 text-xl font-bold text-[#075966]"
-                  >
-                    Invited by a Founder family? Family at 50% off
-                  </h3>
-                  <div className="mt-2 text-2xl font-extrabold text-[#075966]">
-                    {billingCycle === "monthly"
-                      ? `${price(privateInvite.monthly)} per month`
-                      : `${price(privateInvite.annual)} per year`}
-                    <span className="ml-2 text-base font-normal text-slate-600">
-                      {billingCycle === "monthly"
-                        ? `or ${price(privateInvite.annual)} a year`
-                        : `or ${price(privateInvite.monthly)} per month`}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    The AttoLearn Family package at half price for as long as
-                    your membership continues. Join, or sign in to your existing
-                    account, through the personal invitation link a Founder
-                    family shares with you and the offer is applied
-                    automatically. Families already paying move to the 50% price
-                    at their next renewal. There is no code to enter and no
-                    extra free month.
-                  </p>
-                </div>
-              </section>
-            )}
 
             <div className="mx-auto mt-6 grid max-w-4xl gap-4">
               <div className="flex flex-col gap-5 rounded-xl border border-[#aadbdc] bg-[#f0fbfb] p-6 text-left sm:flex-row sm:items-center">
@@ -370,7 +320,7 @@ export default function PricingPage() {
             </div>
           </div>
         ) : (
-          <TutorCentrePlans audience={audience} pricing={pricing} />
+          <TutorCentrePlans audience={audience} pricing={pricing?.code === "AU" ? pricing : null} />
         )}
       </section>
 
@@ -479,19 +429,11 @@ export default function PricingPage() {
             </p>
             <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
-                href={FamilySignupLink}
+                href={freeSignup}
                 className="inline-flex h-13 min-w-52 items-center justify-center gap-4 rounded-lg bg-linear-to-r from-[#ff8a00] to-[#ffad0b] px-7 font-bold text-white"
               >
                 Start Free <ArrowRight className="h-5 w-5" />
               </Link>
-              {audience !== "families" && (
-                <Link
-                  href="/contact"
-                  className="inline-flex h-13 min-w-52 items-center justify-center gap-4 rounded-lg border border-[#07808a] bg-white px-7 font-bold text-[#076d76]"
-                >
-                  Talk to Sales <MessageCircle className="h-5 w-5" />
-                </Link>
-              )}
             </div>
           </div>
         </div>

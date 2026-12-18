@@ -1,7 +1,7 @@
 "use client";
 import { ChevronDown, Search } from "lucide-react";
 import { useState } from "react";
-import { getCountryPricing, pricingCountries } from "@/lib/pricing";
+import { pricingCountries } from "@/lib/pricing";
 
 function Flag({ code, className }: { code: string; className: string }) {
   return (
@@ -28,7 +28,7 @@ export default function CountrySelector({
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const selected = getCountryPricing(value);
+  const selected = pricingCountries.find((country) => country.code === value);
   const filtered = pricingCountries.filter((country) =>
     country.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
@@ -43,8 +43,8 @@ export default function CountrySelector({
         className="flex h-14 w-full items-center justify-between rounded-lg bg-white px-4 text-sm font-semibold text-[#233443] shadow-[0_10px_32px_rgba(20,65,68,.13)]"
       >
         <span className="flex items-center gap-3">
-          <Flag code={selected.code} className="h-6 w-8" />
-          {selected.name}
+          {selected && <Flag code={selected.code} className="h-6 w-8" />}
+          {selected?.name ?? "Choose your country"}
         </span>
         <ChevronDown className="h-5 w-5 text-[#087d86]" />
       </button>
@@ -62,18 +62,19 @@ export default function CountrySelector({
             />
           </div>
           <div role="listbox" className="mt-1 max-h-56 overflow-y-auto">
+            <button type="button" role="option" aria-selected={value === "OTHER"} onClick={() => { onChange("OTHER"); setOpen(false); setSearch(""); }} className="flex w-full items-center rounded-md px-3 py-2 text-sm text-[#233443] hover:bg-teal-50">Other / not listed</button>
             {filtered.map((country) => (
               <button
                 key={country.code}
                 type="button"
                 role="option"
-                aria-selected={country.code === selected.code}
+                aria-selected={country.code === selected?.code}
                 onClick={() => {
                   onChange(country.code);
                   setOpen(false);
                   setSearch("");
                 }}
-                className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm ${country.code === selected.code ? "bg-[#076d76] text-white" : "text-[#233443] hover:bg-teal-50"}`}
+                className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm ${country.code === selected?.code ? "bg-[#076d76] text-white" : "text-[#233443] hover:bg-teal-50"}`}
               >
                 <Flag code={country.code} className="h-5 w-7" />
                 {country.name}

@@ -7,6 +7,7 @@ import {
   Users,
 } from "lucide-react";
 import { type CountryPricing, formatPrice } from "@/lib/pricing";
+import { CentreJoinLink, TutorJoinLink } from "@/constants/plans";
 
 type PlanCard = {
   title: string;
@@ -121,10 +122,10 @@ export default function TutorCentrePlans({
   pricing,
 }: {
   audience: "tutor" | "centre";
-  pricing: CountryPricing;
+  pricing: CountryPricing | null;
 }) {
   const isTutor = audience === "tutor";
-  const plans = isTutor ? tutorPlans(pricing) : centrePlans(pricing);
+  const plans = pricing ? (isTutor ? tutorPlans(pricing) : centrePlans(pricing)) : [];
 
   return (
     <div className="mt-9">
@@ -140,6 +141,11 @@ export default function TutorCentrePlans({
             : "For tuition centres with more than one tutor or staff account. Each plan includes the shared centre workspace and is priced by the active students the centre manages."}
         </p>
       </div>
+      <article className="mt-7 rounded-xl border border-[#cbdde0] bg-white p-7 text-left shadow-[0_8px_24px_rgba(20,65,68,.06)]">
+        <h3 className="text-xl font-extrabold text-[#075966]">{isTutor ? "Independent Tutor Free" : "Tuition Centre Free"}</h3>
+        <p className="mt-2 font-bold text-[#075966]">{isTutor ? "1 learner" : "2 learners + 2 teachers"} · Ongoing free · No card</p>
+        <Link href={isTutor ? TutorJoinLink : CentreJoinLink} className="mt-5 inline-flex h-11 items-center rounded-lg bg-[#ffad0b] px-6 font-bold text-[#10243d]">{isTutor ? "Join as a Tutor for Free" : "Join as a Tuition Centre for Free"}</Link>
+      </article>
 
       {isTutor ? (
         <div className="mt-7 flex flex-col items-center gap-5 rounded-xl border border-[#c5e7e8] bg-[#eefafa] p-6 text-left md:flex-row">
@@ -187,7 +193,7 @@ export default function TutorCentrePlans({
         </div>
       )}
 
-      <div
+      {pricing ? <div
         className={`mt-7 grid gap-5 sm:grid-cols-2 ${isTutor ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
       >
         {plans.map((plan) => (
@@ -226,18 +232,20 @@ export default function TutorCentrePlans({
             <p className="mt-auto border-t border-slate-200 pt-5 text-sm text-slate-600">
               {plan.bestFor}
             </p>
+            <button type="button" disabled className="mt-4 h-11 rounded-lg bg-[#e5eeee] px-4 font-bold text-[#52656b]" title="Checkout pending verification">Start a Paid {isTutor ? "Tutor" : "Centre"} Plan</button>
           </article>
         ))}
-      </div>
+      </div> : <p className="mt-6 text-center text-sm text-slate-600">Local paid prices are not available for the selected country.</p>}
 
-      <p className="mt-5 text-center text-sm text-slate-600">
+      {pricing && <p className="mt-5 text-center text-sm text-slate-600">
         Prices are per month in {pricing.currency}, billed monthly.{" "}
         {isTutor ? "Teaching" : "Managing"} more than 50 active students?{" "}
         <Link href="/contact" className="font-bold text-[#067b82] underline">
           Talk to us
         </Link>{" "}
         about a larger arrangement.
-      </p>
+      </p>}
+      {pricing && <p className="mt-2 text-center text-sm text-slate-600">Paid checkout will open when each offer, payment route and renewal total is verified. Free signup is available now.</p>}
 
       <div className="mt-7 flex flex-col gap-5 rounded-xl border border-[#f4cf87] bg-[#fffaf0] p-6 text-left sm:flex-row sm:items-center">
         <span className="grid size-18 shrink-0 place-items-center rounded-full bg-[#fff1c9] text-[#e28a00]">

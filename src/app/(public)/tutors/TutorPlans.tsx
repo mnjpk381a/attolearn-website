@@ -1,0 +1,11 @@
+"use client";
+
+import { useState } from "react";
+import { TutorJoinLink } from "@/constants/plans";
+
+const plans = [{id:"lite",name:"Lite",price:19,count:5},{id:"starter",name:"Starter",price:39,count:10},{id:"growth",name:"Growth",price:69,count:25},{id:"pro",name:"Pro",price:119,count:50}];
+
+export default function TutorPlans(){
+  const [selected,setSelected]=useState("lite");
+  return <section className="section wrap" id="free" aria-labelledby="free-title"><p className="eyebrow">Independent tutors</p><h2 id="free-title">What&apos;s included?</h2><div className="plans"><div className="plan"><h3>Independent Tutor Free</h3><p><strong>One learner. No card. No time limit.</strong></p><ul><li>Your own tutor workspace.</li><li>Link one learner with their parent&apos;s approval.</li><li>Assign eligible practice and review completed results.</li><li>Upgrade in the same workspace when you want to support more learners.</li></ul><a className="button primary" href={TutorJoinLink}>Join as a Tutor for Free</a></div><div className="plan plan-paid" id="paid-tutor" tabIndex={-1}><p className="eyebrow">Paid plans · Australia</p><h3>Choose the number of learners you support</h3><p>Run your own tutoring workspace, assign practice and review completed work for more learners. The tutor pays, not the learners&apos; families.</p><fieldset className="billing"><legend>Choose a monthly plan</legend><div className="billing-grid">{plans.map(plan=><label key={plan.id}><input type="radio" name="billing" value={plan.id} checked={selected===plan.id} onChange={()=>setSelected(plan.id)} /><span><strong>{plan.name} · A${plan.price}/month</strong><br />Up to {plan.count} learners</span></label>)}</div></fieldset><button className="button primary" type="button" disabled aria-describedby="checkout-note">Start a Paid Tutor Plan</button><p className="minor" id="checkout-note">Australian monthly prices. Self-serve checkout is pending verification of the offer, payment methods and renewal terms. Free signup remains available.</p></div></div><p className="minor">Australian curriculum (ACARA) is labelled wherever shown. It is not a claim of alignment to another country&apos;s curriculum.</p></section>;
+}
