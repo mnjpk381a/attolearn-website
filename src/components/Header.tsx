@@ -57,7 +57,7 @@ export default function Header() {
             }}
           >
             <Image
-              src="/new-website/images/EducationIcon/AttoLearn_Logo.png"
+              src="/images/EducationIcon/AttoLearn_Logo.png"
               alt="AttoLearn"
               width={300}
               height={70}

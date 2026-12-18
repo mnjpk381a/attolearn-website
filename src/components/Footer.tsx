@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div>
             <Link href="/" prefetch={false} className="inline-flex">
-              <Image src="/new-website/images/EducationIcon/AttoLearn-Logo_footer.png" alt="AttoLearn" width={300} height={72} className="h-19 w-42 object-contain" />
+              <Image src="/images/EducationIcon/AttoLearn-Logo_footer.png" alt="AttoLearn" width={300} height={72} className="h-19 w-42 object-contain" />
             </Link>
             <p className="mt-3 max-w-52 text-sm leading-6">
               Learning practice and evidence for families, tutors and tuition centres.

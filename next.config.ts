@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  basePath: "/new-website",
-  distDir: process.env.ATTO_PREVIEW_DIST_DIR || ".next",
   devIndicators: false,
   images: {
     qualities: [70, 75, 100],

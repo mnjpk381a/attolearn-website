@@ -1,10 +1,9 @@
 {
-  "name": "attolearn",
+  "name": "attolearn-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node ../scripts/dev-with-new-website.mjs",
-    "dev:standalone": "next dev",
+    "dev": "next dev",
     "build": "next build",
     "deploy": "npm run build && pm2 restart attolearn --update-env",
     "start": "next start --port 382",
