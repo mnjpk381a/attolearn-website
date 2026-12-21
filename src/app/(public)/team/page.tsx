@@ -193,10 +193,10 @@ export default function TeamPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <section className="pt-16 sm:pt-20">
+      <section className="pt-[14px] sm:pt-[30px]">
         <div className="site-container">
           {/* Title */}
-          <div className="mb-10 text-center">
+          <div className="mb-1 text-center">
             <h2 className="text-2xl font-extrabold text-[#007381] sm:text-3xl">
               Team
             </h2>
@@ -207,7 +207,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl p-4">
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-[6px]">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:auto-rows-fr">
           {TEAM_MEMBERS.map((member) => {
             const isExpanded = expandedId === member.id;

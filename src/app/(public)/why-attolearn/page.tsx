@@ -308,7 +308,7 @@ export default function WhyAttoLearnPage() {
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="mt-2 grid min-h-[104px] min-w-0 grid-cols-[56px_minmax(0,1fr)] items-start gap-3 overflow-hidden">
+                  <div className="mb-4 mt-2 grid min-w-0 grid-cols-[56px_minmax(0,1fr)] items-start gap-3">
                     <Image
                       src={iconSrc}
                       alt=""
@@ -317,13 +317,13 @@ export default function WhyAttoLearnPage() {
                       className="h-14 w-14 rounded-full object-cover"
                     />
                     <div>
-                      <h3 className="why-dimension-title whitespace-nowrap text-[#123e43]">{title}</h3>
+                      <h3 className="why-dimension-title text-[#123e43]">{title}</h3>
                       <span className="mt-2 block h-0.5 w-5" style={{ backgroundColor: accent }} />
                       <p className="mt-2 min-h-[52px] text-[12px] leading-[1.45] text-[#303548]">{question}</p>
                     </div>
                   </div>
-                  <div className={`mt-auto h-[72px] rounded-md px-4 py-3 ${exampleBg}`}>
-                    <p className="text-[12px] font-semibold leading-[1.45] text-[#273442]">
+                  <div className={`mt-auto min-h-[72px] rounded-md px-4 py-3 ${exampleBg}`}>
+                    <p className="text-[8px] font-semibold leading-[1.45] text-[#273442]">
                       <span style={{ color: accent }}>Example:</span> {example}
                     </p>
                   </div>
@@ -345,7 +345,7 @@ export default function WhyAttoLearnPage() {
                   >
                     {String(index + 5).padStart(2, "0")}
                   </span>
-                  <div className="mt-2 grid min-h-[104px] min-w-0 grid-cols-[56px_minmax(0,1fr)] items-start gap-3 overflow-hidden">
+                  <div className="mb-4 mt-2 grid min-w-0 grid-cols-[56px_minmax(0,1fr)] items-start gap-3">
                     <Image
                       src={iconSrc}
                       alt=""
@@ -354,13 +354,13 @@ export default function WhyAttoLearnPage() {
                       className="h-14 w-14 rounded-full object-cover"
                     />
                     <div>
-                      <h3 className="why-dimension-title whitespace-nowrap text-[#123e43]">{title}</h3>
+                      <h3 className="why-dimension-title text-[#123e43]">{title}</h3>
                       <span className="mt-2 block h-0.5 w-5" style={{ backgroundColor: accent }} />
                       <p className="mt-2 min-h-[52px] text-[12px] leading-[1.45] text-[#303548]">{question}</p>
                     </div>
                   </div>
-                  <div className={`mt-auto h-[72px] rounded-md px-4 py-3 ${exampleBg}`}>
-                    <p className="text-[12px] font-semibold leading-[1.45] text-[#273442]">
+                  <div className={`mt-auto min-h-[72px] rounded-md px-4 py-3 ${exampleBg}`}>
+                    <p className="text-[8px] font-semibold leading-[1.45] text-[#273442]">
                       <span style={{ color: accent }}>Example:</span> {example}
                     </p>
                   </div>
