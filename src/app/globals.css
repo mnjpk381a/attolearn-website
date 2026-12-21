@@ -1514,3 +1514,35 @@ body {
 
 
 
+
+/* Home progress summary uses the approved reference typography. */
+.public-site .home-progress-rows dt {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  color: #315250 !important;
+}
+.public-site .home-progress-rows dd {
+  font-size: 0.9375rem !important;
+  font-weight: 700 !important;
+  line-height: 1.65 !important;
+  color: #102c3b !important;
+}
+
+/* Restore the original shared-site hero heading after the temporary compact rule. */
+.public-site main #home-title {
+  font-size: clamp(2.625rem, 5vw, 3.625rem) !important;
+  line-height: 1.08 !important;
+  text-wrap: balance !important;
+}
+.public-site main #home-title span {
+  white-space: normal !important;
+}
+/* Match every Home section's content edges to the shared header container. */
+.public-site .home-page .site-container {
+  max-width: 1232px;
+}
+@media (max-width: 39.999rem) {
+  .public-site main #home-title {
+    font-size: clamp(2.25rem, 11vw, 2.75rem) !important;
+  }
+}
