@@ -1546,3 +1546,90 @@ body {
     font-size: clamp(2.25rem, 11vw, 2.75rem) !important;
   }
 }
+
+/* Shared public typography and spacing tokens. Keep component layout, artwork and colours local. */
+:root {
+  --atto-font-family: ui-sans-serif, system-ui, sans-serif;
+  --atto-type-h1: clamp(2.625rem, 5vw, 3.625rem);
+  --atto-type-h2: clamp(2rem, 3.4vw, 2.625rem);
+  --atto-type-h3: 1.125rem;
+  --atto-type-h4: 1rem;
+  --atto-type-body: 0.9375rem;
+  --atto-type-label: 0.8125rem;
+  --atto-type-control: 0.875rem;
+  --atto-type-nav: 0.8125rem;
+  --atto-leading-h1: 1.08;
+  --atto-leading-h2: 1.14;
+  --atto-leading-heading: 1.35;
+  --atto-leading-body: 1.65;
+  --atto-section-gap: 10px;
+}
+
+@layer atto-public-system {
+  .public-site {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-body) !important;
+    line-height: var(--atto-leading-body) !important;
+  }
+
+  .public-site h1:not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-h1) !important;
+    font-weight: 800 !important;
+    line-height: var(--atto-leading-h1) !important;
+  }
+
+  .public-site h2:not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-h2) !important;
+    font-weight: 800 !important;
+    line-height: var(--atto-leading-h2) !important;
+  }
+
+  .public-site h3:not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-h3) !important;
+    font-weight: 700 !important;
+    line-height: var(--atto-leading-heading) !important;
+  }
+
+  .public-site h4:not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-h4) !important;
+    font-weight: 700 !important;
+    line-height: var(--atto-leading-heading) !important;
+  }
+
+  .public-site :is(p, li, label, dt, dd):not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-body) !important;
+    line-height: var(--atto-leading-body) !important;
+  }
+
+  .public-site :is(button, input, select, textarea):not(.ui-mockup *) {
+    font-family: var(--atto-font-family) !important;
+    font-size: var(--atto-type-control) !important;
+    line-height: var(--atto-leading-heading) !important;
+  }
+
+  .public-site > :is(main, div) > :is(section, div) + :is(section, div),
+  .public-site > div > main.home-page > :is(section, div) + :is(section, div),
+  .public-site > main > div.safety-page > section + section {
+    margin-block-start: var(--atto-section-gap) !important;
+  }
+
+  .public-site > :is(main, div) > :is(section, div),
+  .public-site > div > main.home-page > :is(section, div),
+  .public-site > main > div.safety-page > section {
+    display: flow-root;
+  }
+
+  .public-site > main.safety-page > nav.safety-index,
+  .public-site > main.safety-page > nav.safety-index + section {
+    margin-block-start: var(--atto-section-gap) !important;
+  }
+
+  .public-site > main.min-h-screen > section.mb-16 {
+    margin-block-end: 0 !important;
+  }
+}

@@ -25,7 +25,7 @@
   margin-top: 16px;
 }
 
-.public-site .learners-page .lp-quick h2 {
+.public-site .learners-page .lp-quick h3 {
   font-size: 1rem !important;
   line-height: 1.35 !important;
 }
@@ -296,4 +296,8 @@
   .public-site .learners-page .lp-progress-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Bring the three-step guide 60px closer to the pathway cards above it. */
+.public-site > main.learners-page > section.lp-quick {
+  padding-top: max(0px, calc(var(--public-section-space) - 60px)) !important;
 }

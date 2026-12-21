@@ -5,11 +5,12 @@
 .family-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#fffaf0,#fffbe8 50%,#e5f5ee)}
 .family-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffaf0b0,transparent 58%);z-index:-1}
 .family-hero-bg{object-fit:cover;z-index:-2;pointer-events:none}
-.family-hero-grid{grid-template-columns:minmax(355px,.75fr) minmax(0,1.25fr);gap:25px;min-height:570px;padding-block:50px 54px}
+@media(min-width:1051px){.family-hero-bg{transform:translateX(100px);mask-image:linear-gradient(to right,transparent,#000 150px)}}
+.family-hero-grid{grid-template-columns:minmax(500px,.9fr) minmax(0,1.1fr);gap:25px;min-height:570px;padding-block:50px 54px}
 .family-hero h1{font-size:clamp(36px,3.65vw,52px);line-height:1.08;letter-spacing:-.035em;color:#080d43;margin:25px 0 22px}
 .family-gold-line{display:block;width:62px;height:4px;border-radius:4px;background:#ffba08;margin:0 0 22px}
 .family-hero .family-lead{font-size:16px;max-width:480px}
-.family-hero-image{margin:0;min-width:0}
+.family-hero-image{margin:0;min-width:0;width:calc(100% - 10px);transform:translateX(8px)}
 .family-hero-image figcaption{text-align:right;font-size:12px;color:#375563;margin:6px 2.5% 0}
 .family-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
 .family-actions .family-button{width:100%;min-width:0;padding:8px;line-height:1.25;min-height:54px}
@@ -76,7 +77,8 @@
 .family-close-wrap{padding-bottom:55px}
 .family-close{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;border-radius:22px;border:1px solid #d5eeea;background:linear-gradient(100deg,#e8f6f1,#effaff);padding:26px clamp(19px,5vw,44px)}
 .family-close p{margin:5px 0 0}
-@media(max-width:900px){.family-hero-grid{grid-template-columns:1fr;min-height:0;gap:20px;padding-block:34px}.family-hero-image{max-width:550px}.family-demo{grid-template-columns:1fr}}
+@media(max-width:1050px){.family-hero-grid{grid-template-columns:1fr;min-height:0;gap:20px;padding-block:34px}.family-hero-image{max-width:550px}}
+@media(max-width:900px){.family-demo{grid-template-columns:1fr}}
 @media(max-width:640px){.family-feature-cards{grid-template-columns:1fr}.family-sample-card{grid-template-columns:1fr}.family-hero h1{font-size:clamp(32px,9vw,43px)}.family-hero-image figcaption{text-align:left}.family-actions{grid-template-columns:1fr}.family-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.family-skill-list li{grid-template-columns:25px minmax(0,1fr)}.family-state{grid-column:2;justify-self:start}}
 
 .family-billing{border:0;padding:0;margin:16px 0;min-width:0}
