@@ -1636,7 +1636,7 @@ body {
 
 /* Shared public page edges and the space before the shared footer. */
 @media screen {
-.public-site .home-page p.uppercase {
+.public-site :is(.eyebrow, [class*="-eyebrow"], [class*="-tag"], [class~="uppercase"]) {
   font-weight: 900 !important;
 }
 

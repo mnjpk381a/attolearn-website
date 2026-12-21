@@ -101,6 +101,7 @@
 .cgo-cta-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 30px; align-items: start; }
 .cgo-cta ul { margin: 8px 0 0; padding-left: 1.2rem; }
 .cgo-cta li + li { margin-top: 6px; }
+#cgo-page .cgo-eyebrow { font-weight: 900 !important; }
 @media (max-width: 900px) { .cgo-process { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cgo-integration-plan { grid-template-columns: 1fr; } }
 @media (min-width: 640px) { #cgo-page h1 { font-size: 2.25rem !important; } }
 @media (min-width: 1100px) { #cgo-page .cgo-hero-heading-first { white-space: nowrap; } }
