@@ -1636,6 +1636,10 @@ body {
 
 /* Shared public page edges and the space before the shared footer. */
 @media screen {
+.public-site .home-page p.uppercase {
+  font-weight: 900 !important;
+}
+
 .public-site {
   padding-bottom: 20px;
 }
