@@ -1640,6 +1640,11 @@ body {
   font-weight: 900 !important;
 }
 
+.public-site .home-page p.uppercase {
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
 .public-site {
   padding-bottom: 20px;
 }
