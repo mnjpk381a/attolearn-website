@@ -115,9 +115,12 @@
 .public-site .coverage-page .ce-intro { max-width: 925px; margin-inline: auto; }
 .public-site .coverage-page .ce-controls { gap: 9px; }
 .public-site .coverage-page .ce-controls select { padding-right: 26px; }
+.public-site .coverage-page .ce-subjects button[data-sub="maths"] .ce-subject-icon { background: #7c38e0; color: #fff; font-size: 16px; font-weight: 900; letter-spacing: .06em; border-radius: 7px; padding: 3px 4px; }
 .public-site .coverage-page .ce-years { max-width: 100%; flex-wrap: nowrap; gap: clamp(5px, .95vw, 12px); padding-bottom: 19px; }
 .public-site .coverage-page .ce-years::before { content: ""; position: absolute; z-index: -1; inset: 17px 0 -9px; border-radius: 50% 50% 0 0; border-top: 11px solid #ffffffb3; }
-.public-site .coverage-page .ce-years button:not(:disabled) { margin-top: var(--ce-offset); transform: rotate(var(--ce-lean)); }
+.public-site .coverage-page .ce-years button:not(:disabled) { margin-top: var(--ce-offset); transform: rotate(var(--ce-lean)); background: linear-gradient(160deg, var(--ce-light), var(--ce-colour)); text-shadow: 0 1px 1px #0004; }
+.public-site .coverage-page .ce-years button:not(:disabled):nth-child(5) { color: #342500; text-shadow: none; }
+.public-site .coverage-page .ce-years button[aria-pressed="true"] { outline: 2px solid #6735cb; outline-offset: 2px; box-shadow: inset 0 0 0 2px #fff, 0 5px 8px #35478026; }
 .public-site .coverage-page .ce-years button:disabled { transform: none; }
 .public-site .coverage-page .ce-year-help { margin: 0 0 10px; }
 .public-site .coverage-page .ce-sheet { padding: clamp(15px,2.25vw,27px); }
