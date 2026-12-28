@@ -235,11 +235,7 @@ export default function TeamPage() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#0c7a84]/70">
-                      Team Member
-                    </p>
-
-                    <h3 className="mt-2 text-xl font-bold text-slate-900">
+                    <h3 className="text-xl font-bold text-slate-900">
                       {member.name}
                     </h3>
 

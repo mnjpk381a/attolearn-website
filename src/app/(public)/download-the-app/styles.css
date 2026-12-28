@@ -1,39 +1,189 @@
-#download-app-page { color:#10243d; background:#fff; font:16px/1.57 ui-sans-serif,system-ui,sans-serif; }
-#download-app-page * { box-sizing:border-box; }
-#download-app-page :is(h1,h2,h3,p) { margin:0; }
-#download-app-page :is(h1,h2,h3) { font-weight:700!important; }
-#download-app-page h1 { font-size:1.875rem!important; line-height:1.2; letter-spacing:-.025em; max-width:13ch; color:#10243d!important; margin:.1em 0 .28em; }
-#download-app-page h2 { font-size:1.5rem!important; line-height:1.2; letter-spacing:-.025em; color:#075f68!important; margin-bottom:.4rem; }
-#download-app-page h3 { font-size:1.125rem!important; color:#075f68!important; margin-bottom:.2rem; }
-#download-app-page a { color:#075f68; }
-#download-app-page a:focus-visible { outline:3px solid #a85b00; outline-offset:4px; }
-.app-wrap { width:min(1080px,calc(100% - 36px)); margin-inline:auto; }
-.app-hero { background:linear-gradient(125deg,#fff8e3,#ebf8f3 70%); padding:clamp(26px,5vw,63px) 0; }
-.app-layout { display:grid; grid-template-columns:1.14fr .86fr; gap:clamp(14px,4vw,46px); align-items:center; }
-.app-hero-copy { transform:translateY(-20px); }
-#download-app-page p.app-tag { color:#087e82; letter-spacing:.1em; font-size:.75rem!important; text-transform:uppercase; font-weight:900!important; margin-bottom:.5rem!important; }
-.app-muted { color:#375162; }
-.app-market,.app-suggestion { margin-top:10px!important; color:#375162; font-size:.875rem; }
-.app-stores { display:grid; gap:9px; margin:1rem 0; }
-.app-store { display:flex; align-items:center; gap:12px; min-height:61px; line-height:1.32; padding:9px 13px; border-radius:11px; border:1px solid #bcd7d4; }
-.app-store :is(strong,small) { display:block; }
-.app-store strong { font-weight:700!important; }
-.app-store small { font-size:.78rem; margin-top:3px; }
-.app-store-icon { flex:0 0 27px; width:27px; height:27px; }
-#download-app-page .app-store-play { background:#f7fbfc; color:#344558; }
-.app-store-unavailable { background:#f7fbfc; color:#344558; }
-.app-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-#download-app-page .app-action { display:inline-flex; min-height:45px; align-items:center; border-radius:8px; padding:7px 14px; background:#ffbd20; color:#10243d; text-decoration:none; font-size:.875rem; font-weight:700!important; }
-#download-app-page .app-web { background:#fff; border:1px solid #087e82; color:#075f68; }
-.app-text-link { font-size:.875rem; text-underline-offset:3px; }
-.app-small { font-size:.875rem; margin-top:10px!important; }
-.app-card { background:#fff; border:1px solid #d6e6e7; border-radius:18px; padding:clamp(16px,3vw,25px); box-shadow:0 8px 28px #10243d0d; }
-.app-device { text-align:center; }
-.app-scene { display:block; width:100%; height:auto; max-height:220px; margin:0 auto 12px; }
-.app-qr { display:block; width:177px; max-width:50%; margin:8px auto; padding:2px; background:#fff; }
-.app-qr img { display:block; width:100%; height:auto; image-rendering:pixelated; }
-.app-details { padding:36px 0; }
-.app-strip { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
-.app-strip p { margin-top:.4rem!important; }
-@media (min-width:640px) { #download-app-page h1 { font-size:2.25rem!important; } }
-@media (max-width:720px) { .app-layout,.app-strip { grid-template-columns:minmax(0,1fr); } .app-device { margin-top:3px; } .app-scene { max-height:185px; } }
+#download-app-page {
+  color: #10243d;
+  background: #fff;
+  font: 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+#download-app-page * { box-sizing: border-box; }
+#download-app-page :is(h1, h2, h3, p) { margin: 0; }
+#download-app-page a:focus-visible { outline: 3px solid #005d66; outline-offset: 4px; }
+
+#download-app-page .app-wrap {
+  width: min(1172px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+#download-app-page .app-hero {
+  background: linear-gradient(116deg, #ffedb5 0%, #fffdf2 34%, #eafbf7 63%, #a7e6e3 100%);
+  padding: 40px 0 38px;
+}
+
+#download-app-page .app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 634fr) minmax(0, 490fr);
+  gap: 48px;
+  align-items: center;
+}
+
+#download-app-page .app-tag {
+  color: #007381;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#download-app-page h1 {
+  color: #10243d;
+  font-size: 56px !important;
+  font-weight: 700 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.025em;
+  margin-bottom: 20px;
+}
+
+#download-app-page h1 span { color: #007381; font-size: inherit !important; font-weight: 700 !important; line-height: inherit !important; }
+#download-app-page .app-intro { font-size: 16px; line-height: 26px; margin-bottom: 12px; }
+#download-app-page .app-market,
+#download-app-page .app-suggestion { color: #475569; font-size: 14px; line-height: 1.55; }
+#download-app-page .app-suggestion { margin-top: 6px; }
+
+#download-app-page .app-stores {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 31px;
+}
+
+#download-app-page .app-store {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 15px;
+  background: #fff;
+  border: 1px solid #d1e8e1;
+  border-radius: 13px;
+}
+
+#download-app-page .app-store:last-child { background: #f7fafb; }
+#download-app-page .app-store img { width: 42px; height: 42px; flex: none; }
+#download-app-page .app-store strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
+#download-app-page .app-store small { display: block; color: #475569; font-size: 13px; line-height: 1.5; margin-top: 3px; }
+
+#download-app-page .app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+#download-app-page .app-action {
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 22px;
+  color: #10243d;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .15s, transform .15s, box-shadow .15s;
+}
+
+#download-app-page .app-action img { width: 18px; height: 18px; flex: none; }
+#download-app-page .app-primary { width: 258px; background: linear-gradient(103deg, #ffd75c, #ffb400); box-shadow: 1px 6px 0 #e5bc55; }
+#download-app-page .app-web { width: 218px; padding-inline: 13px; color: #fff; background: #007381; box-shadow: 1px 6px 0 #a7d5d3; }
+#download-app-page .app-action:hover { filter: brightness(.96); }
+#download-app-page .app-action:active { transform: translateY(3px); box-shadow: 0 2px 0 #a0bdb9; }
+#download-app-page .app-small { color: #475569; font-size: 13px; line-height: 1.55; }
+
+#download-app-page .app-card {
+  background: #fff;
+  border: 1px solid #d7e8e7;
+  border-radius: 24px;
+}
+
+#download-app-page .app-device {
+  padding: 24px 24px 20px;
+  text-align: center;
+  box-shadow: 5px 10px 0 #b1dedb;
+}
+
+#download-app-page .app-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1437 / 1054;
+  object-fit: contain;
+  border-radius: 16px;
+  margin: 0 auto 19px;
+}
+
+#download-app-page .app-device h2 {
+  color: #005d66;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.025em;
+  margin-bottom: 13px;
+}
+
+#download-app-page .app-device p { max-width: 400px; margin: 0 auto 17px; font-size: 14px; line-height: 22px; }
+#download-app-page .app-qr { display: table; margin: 0 auto; padding: 10px; background: #fff; border: 1px solid #d6e7e4; border-radius: 12px; }
+#download-app-page .app-qr img { display: block; width: 145px; height: 145px; image-rendering: pixelated; }
+#download-app-page .app-text-link { display: block; width: fit-content; margin: 12px auto 0; color: #007381; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+
+#download-app-page .app-details { padding: 44px 0 30px; }
+#download-app-page .app-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#download-app-page .app-help-card {
+  min-height: 126px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  padding: 20px 18px;
+  background: #fff;
+  border: 1px solid #dce8e5;
+  border-radius: 14px;
+}
+
+#download-app-page .app-help-card::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px; background: #007381; border-radius: 2px; }
+#download-app-page .app-help-card > img { width: 54px; height: 54px; flex: none; }
+#download-app-page .app-help-card h3 { color: #005d66; font-size: 19px !important; font-weight: 700 !important; line-height: 1.3 !important; margin-bottom: 7px; }
+#download-app-page .app-help-card p { font-size: 15px; line-height: 23px; }
+#download-app-page .app-help-card a { color: #007381; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1050px) {
+  #download-app-page .app-layout { gap: 30px; }
+  #download-app-page h1 { font-size: 48px !important; }
+}
+
+@media (max-width: 900px) {
+  #download-app-page .app-wrap { width: calc(100% - 48px); }
+  #download-app-page .app-layout,
+  #download-app-page .app-strip { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #download-app-page .app-hero { padding: 38px 0 42px; }
+  #download-app-page .app-device { max-width: 560px; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 540px) {
+  #download-app-page .app-wrap { width: calc(100% - 36px); }
+  #download-app-page .app-hero { padding: 30px 0 36px; }
+  #download-app-page h1 { font-size: 39px !important; }
+  #download-app-page .app-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #download-app-page .app-action { width: 100%; justify-content: center; gap: 14px; white-space: normal; }
+  #download-app-page .app-device { padding: 18px; }
+  #download-app-page .app-device h2 { font-size: 28px !important; }
+  #download-app-page .app-details { padding: 28px 0 36px; }
+  #download-app-page .app-help-card { padding: 18px 15px; gap: 12px; }
+  #download-app-page .app-help-card > img { width: 46px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #download-app-page .app-action { transition: none; }
+}
