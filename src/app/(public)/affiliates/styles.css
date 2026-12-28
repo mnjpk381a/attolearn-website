@@ -135,7 +135,7 @@
 #affiliate-page #estimate .aff-guide li strong { color:#14263e; font-size:16px; line-height:22px; }
 #affiliate-page #estimate .aff-guide li span { margin-top:2px; color:#43566b; font-size:15px; line-height:21px; }
 #affiliate-page #estimate .aff-formula { margin-top:20px!important; padding-top:14px; border-top:1px solid #dbe5e8; color:#43566b!important; font-size:14px; }
-#affiliate-page #estimate .aff-formula strong { color:#005d66; margin-right:6px; }
+#affiliate-page #estimate .aff-formula strong { color:#005d66; margin-right:6px; font-weight:800!important; }
 #affiliate-page #estimate .aff-calculator { padding:24px; gap:8px; border-color:#d6e1eb; border-radius:17px; }
 #affiliate-page #estimate .aff-calculator label { display:block; color:#14263e; font-size:15px; line-height:21px; }
 #affiliate-page #estimate .aff-calculator :is(input,select) { min-height:45px; padding:9px 12px; border:1px solid #c7d5e2; border-radius:8px; background:#f9fbfd; color:#14263e; font:inherit; }
@@ -147,8 +147,8 @@
 #affiliate-page #estimate .aff-field-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:14px; }
 #affiliate-page #estimate .aff-field { display:grid; align-content:start; gap:5px; min-width:0; }
 #affiliate-page #estimate .aff-field label { font-size:14px; line-height:20px; }
-#affiliate-page #estimate .aff-result { display:grid; gap:0; margin-top:4px; padding:12px 20px; border-radius:10px; background:#e8f4ef; color:#145e46!important; font-size:15px; line-height:20px; font-weight:400!important; }
-#affiliate-page #estimate .aff-result strong { color:#145e46; font-size:27px; line-height:32px; }
+#affiliate-page #estimate .aff-result { display:grid; gap:0; margin-top:4px; padding:12px 20px; border-radius:10px; background:#e8f4ef; color:#145e46!important; font-size:15px; line-height:20px; font-weight:700!important; }
+#affiliate-page #estimate .aff-result strong { color:#145e46; font-size:27px; line-height:32px; font-weight:800!important; }
 #affiliate-page #estimate .aff-calculator .aff-small { color:#43566b; font-size:14px; line-height:20px; margin-top:2px!important; }
 @media (max-width:760px) { #affiliate-page #estimate > .aff-wrap > div:first-child { display:block; } #affiliate-page #estimate .aff-calculator { height:auto; } }
 @media (max-width:700px) { #affiliate-page #estimate .aff-field-row { grid-template-columns:1fr; } }
