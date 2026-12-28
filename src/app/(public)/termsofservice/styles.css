@@ -1,0 +1,51 @@
+/* Scoped styles from the user-provided AA-6135 review draft. */
+
+#terms-review{--ink:#172f37;--muted:#3c5a61;--dark:#123d45;--teal:#176663;--line:#c5dbd5;--paper:#fff}#terms-review *{box-sizing:border-box}#terms-review{margin:0;background:#f6fbfa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}#terms-review a{color:#115e59;text-underline-offset:.14em}#terms-review a:focus-visible,#terms-review summary:focus-visible{outline:3px solid #2a47b8;outline-offset:3px}#terms-review header{background:var(--dark);color:#fff;padding:2.5rem 1.25rem}#terms-review header .frame{max-width:1020px;margin:auto}#terms-review .label{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.77rem;color:#fee5a6}#terms-review .tagline{color:#d9eeeb;max-width:62ch}#terms-review h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.3em 0}#terms-review .review{background:#fff2cf;border:1px solid #e9d59c;border-radius:12px;padding:.85rem 1rem;max-width:78ch}#terms-review header .review{color:#382f1c;margin-top:1.25rem}#terms-review .frame{width:min(1020px,calc(100% - 2rem));margin:auto}#terms-review header .frame{width:100%}#terms-review .policy-layout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:1.25rem;padding:1.7rem 0 3.5rem}#terms-review .jump{align-self:start;background:#eaf5f2;padding:1.05rem;border-radius:16px;border:1px solid var(--line)}#terms-review .jump ul{margin:.45rem 0 0;padding-left:1.1rem}#terms-review .jump li{margin:.25rem 0}#terms-review .jump a{text-decoration-thickness:1px}#terms-review .terms,#terms-review aside.memo{min-width:0;padding:clamp(1rem,3.8vw,2.4rem);background:var(--paper);border:1px solid var(--line);border-radius:16px}#terms-review .terms>section{padding:.5em 0;border-bottom:1px solid #d5e4df;scroll-margin-top:1rem}#terms-review .terms>section:last-child{border-bottom:0}#terms-review h2{font-size:clamp(1.32rem,3vw,1.8rem);letter-spacing:-.025em;line-height:1.22}#terms-review p{margin:.65em 0}#terms-review li+li{margin-top:.33em}#terms-review .terms p,#terms-review .terms li,#terms-review aside.memo{max-width:76ch}#terms-review .sidebar-title{font-weight:850}#terms-review .memo{margin:0 auto 2rem}#terms-review .memo h2{margin-top:0}#terms-review .checks{padding-left:1.35em}#terms-review .checks li+li{margin-top:.8em}#terms-review .small{font-size:.94rem;color:var(--muted)}#terms-review .skip{position:absolute;top:-4em;left:.5rem;background:#fff;padding:.5rem}#terms-review .skip:focus{top:.5rem}#terms-review .links{display:flex;gap:.55em 1rem;flex-wrap:wrap}#terms-review .links a{padding:.25em 0}
+@media(max-width:700px){#terms-review .policy-layout{display:block}#terms-review .jump{margin-bottom:1rem}#terms-review .jump ul{columns:2}#terms-review .jump li{break-inside:avoid}#terms-review .terms,#terms-review .memo{overflow-wrap:anywhere}}
+@media(max-width:380px){#terms-review .jump ul{columns:1}}@media print{#terms-review,#terms-review header,#terms-review .terms,#terms-review .memo{background:#fff;color:#111}#terms-review header{padding:0}#terms-review .label,#terms-review .tagline{color:#333}#terms-review .jump,#terms-review .skip{display:none}#terms-review .policy-layout{display:block;width:100%;padding:0}#terms-review .terms,#terms-review .memo{border:0;padding:0;width:100%}#terms-review .terms h2{break-after:avoid}#terms-review .memo{break-before:page}}
+
+#terms-review{min-height:100vh;}
+#terms-review h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;letter-spacing:normal!important;font-weight:700!important;}
+#terms-review h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;letter-spacing:-.025em!important;font-weight:700!important;}
+#terms-review p{font-size:16px!important;line-height:1.65!important;}
+#terms-review .label{font-size:.77rem!important;}
+#terms-review .small{font-size:.94rem!important;}
+#terms-review .review{background:#fff2cf;}
+#terms-review header h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;}
+#terms-review .terms>section>h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;margin:.83em 0!important;}
+#terms-review .jump strong,#terms-review .review strong,#terms-review .terms strong{font-weight:800!important;}
+#terms-review .jump ul{list-style:disc!important;padding-left:1.1rem!important;}
+#terms-review .terms ul{list-style:disc!important;margin:1em 0!important;padding-left:40px!important;}
+#terms-review .terms p,
+#terms-review .terms li{max-width:none;}
+#terms-review a{
+  text-decoration-line:underline!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:.14em;
+}
+
+/* Match the shared public header's content edges. */
+#terms-review header{padding-inline:0;}
+#terms-review .frame,
+#terms-review header .frame{
+  width:100%;
+  max-width:1232px;
+  margin-inline:auto;
+  padding-inline:12px;
+}
+@media (min-width:640px){
+  #terms-review .frame,
+  #terms-review header .frame{padding-inline:16px;}
+}
+@media (min-width:1024px){
+  #terms-review .frame,
+  #terms-review header .frame{padding-inline:24px;}
+
+  #terms-review .policy-layout{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+
+  #terms-review .terms{
+    padding-inline:24px;
+  }
+}
