@@ -3,40 +3,44 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChartNoAxesColumn, Link2, MessageCircle, Share2, UserRoundPlus, Wallet } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { AFFILIATE_COUNTRY_STORAGE_KEY, affiliateCountries, isAffiliateCountry, type AffiliateCountry } from "@/lib/affiliate-country";
+import { detectCountryCode } from "@/lib/pricing/detect";
+import AffiliateListings from "./AffiliateListings";
 
-const countries = [
-  { code: "AU", label: "Australia" },
-  { code: "GB", label: "United Kingdom" },
-  { code: "US", label: "United States" },
-  { code: "CA", label: "Canada" },
-  { code: "PK", label: "Pakistan" },
-  { code: "OTHER", label: "Another country" },
-] as const;
+type Country = AffiliateCountry;
 
-type Country = (typeof countries)[number]["code"];
-
-function joinHref(country: Country) {
-  return `/join?role=affiliate&country=${encodeURIComponent(country)}`;
+function joinHref(country: Country | null) {
+  return country ? `/join?role=affiliate&country=${encodeURIComponent(country)}` : "/join?role=affiliate";
 }
 
 export default function AffiliatesPage() {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [chosenCountry, setChosenCountry] = useState<Country | null>(null);
-  const saved = mounted ? window.localStorage.getItem("attolearn-affiliate-country-v2") : null;
-  const country = chosenCountry ?? (mounted ? countries.find((item) => item.code === saved)?.code ?? "AU" : "AU");
+  const [detectedCountry, setDetectedCountry] = useState<Country | null>(null);
+  const saved = mounted ? window.localStorage.getItem(AFFILIATE_COUNTRY_STORAGE_KEY) : null;
+  const country = chosenCountry ?? (isAffiliateCountry(saved) ? saved : detectedCountry);
   const [count, setCount] = useState(10);
   const [basis, setBasis] = useState<"monthly" | "annual">("monthly");
   const [receipt, setReceipt] = useState(10);
 
-  const selectedCountry = countries.find((item) => item.code === country)?.label ?? "your country";
+  const selectedCountry = affiliateCountries.find((item) => item.code === country)?.label ?? "your country";
+  const detectedCountryName = affiliateCountries.find((item) => item.code === detectedCountry)?.label;
   const australianExample = country === "AU";
   const total = Math.max(0, count) * Math.max(0, receipt) * 0.15;
 
   function changeCountry(value: Country) {
     setChosenCountry(value);
-    window.localStorage.setItem("attolearn-affiliate-country-v2", value);
+    window.localStorage.setItem(AFFILIATE_COUNTRY_STORAGE_KEY, value);
   }
+
+  useEffect(() => {
+    let active = true;
+    void detectCountryCode().then((code) => {
+      if (active && isAffiliateCountry(code) && code !== "OTHER") setDetectedCountry(code);
+    });
+    return () => { active = false; };
+  }, []);
 
   return (
     <div id="affiliate-page">
@@ -77,8 +81,9 @@ export default function AffiliatesPage() {
           <div><p className="aff-eyebrow">Estimate before you join</p><h2 id="aff-estimate-title">What could you earn?</h2><p>See how qualifying referrals could translate into commission. Choose your country, then try the calculator where an example is available.</p>
             <div className="aff-guide"><h3>What goes into the estimate?</h3><ol><li><strong>Qualifying paying families</strong><span>Count families referred through your Affiliate link who make an eligible payment. Free sign-ups and trials don’t count.</span></li><li><strong>Billing basis</strong><span>Choose monthly or annual payments. An annual payment is counted once, not as monthly income.</span></li><li><strong>Net receipt per family</strong><span>Use what AttoLearn receives after discounts, credits, applicable tax and payment fees, not the advertised price.</span></li></ol><p className="aff-formula"><strong>Australian example:</strong> paying families × net receipt per family × 15%</p></div>
           </div>
-          <div className="aff-card aff-calculator"><label htmlFor="aff-country">Change country</label><select id="aff-country" value={country} onChange={(event) => changeCountry(event.target.value as Country)}>{countries.map((item) => <option key={item.code} value={item.code}>{item.label}</option>)}</select>
-            <p className="aff-market-note" aria-live="polite">{!mounted ? "Select your country to view local availability." : australianExample ? "Australia is shown as an illustrative design example. This does not confirm that enrolment is live." : `An earnings example and enrolment terms are not verified for ${selectedCountry}.`}</p>
+          <div className="aff-card aff-calculator"><label htmlFor="aff-country">Change country</label><select id="aff-country" value={country ?? ""} onChange={(event) => { if (isAffiliateCountry(event.target.value)) changeCountry(event.target.value); }}><option value="" disabled>Select your country</option>{affiliateCountries.map((item) => <option key={item.code} value={item.code}>{item.label}</option>)}</select>
+            {!saved && !chosenCountry && detectedCountry && <p className="aff-country-suggestion">Suggested country: {detectedCountryName}. You can change it.</p>}
+            <p className="aff-market-note" aria-live="polite">{!country ? "Choose your country to view local availability." : australianExample ? "Australia is shown as an illustrative design example. This does not confirm that enrolment is live." : `An earnings example and enrolment terms are not verified for ${selectedCountry}.`}</p>
             {australianExample && <fieldset className="aff-fields"><legend>Australian example assumptions</legend><div className="aff-field-row"><div className="aff-field"><label htmlFor="aff-count">Qualifying paying families</label><input id="aff-count" type="number" min="0" step="1" value={count} onChange={(event) => setCount(Number(event.target.value))} /></div><div className="aff-field"><label htmlFor="aff-basis">Billing basis</label><select id="aff-basis" value={basis} onChange={(event) => setBasis(event.target.value as "monthly" | "annual")}><option value="monthly">One monthly payment per family</option><option value="annual">One annual payment per family</option></select></div></div><div className="aff-field"><label htmlFor="aff-receipt">Example net receipt per family (A$)</label><input id="aff-receipt" type="number" min="0" step="0.01" value={receipt} onChange={(event) => setReceipt(Number(event.target.value))} /></div></fieldset>}
             {australianExample && <p className="aff-result" role="status"><strong>{new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", currencyDisplay: "code" }).format(total)}</strong><span>estimated on this set of {basis} payments</span></p>}
             {australianExample && <p className="aff-small">Illustrative, not guaranteed. The Australian example uses 15% of qualifying receipts after discounts, credits, applicable tax and actual provider fees. The receipt is your assumption, not AttoLearn’s price.</p>}
@@ -90,6 +95,7 @@ export default function AffiliatesPage() {
 
       <section className="aff-section aff-soft aff-join-section" aria-labelledby="aff-join-title"><div className="aff-wrap aff-join-grid"><div><p className="aff-eyebrow">Entry point · Main Join</p><h2 id="aff-join-title">Choose how to join</h2><div className="aff-roles"><Link href="/signup?role=parent">Parent</Link><Link href="/signup?role=tutor">Tutor</Link><Link href="/signup?role=centre">Tuition Centre</Link><Link href="/affiliates">Join as an affiliate</Link></div><p>The Affiliate option leads to this programme page first. It does not submit a Join form.</p></div><div className="aff-card"><p className="aff-eyebrow">Affiliate Join</p><h3>Join as an affiliate</h3><p>Affiliate Join needs an adult account and current programme terms. No customer plan, learner details or payout information are required to explore this route.</p><div className="aff-actions"><Link className="aff-button" href={joinHref(country)}>Continue to Affiliate Join <ArrowRight size={19} aria-hidden="true" /></Link><Link className="aff-button aff-button-alt" href="https://al.attolearn.com/">Already have an account? Log in</Link></div></div></div></section>
 
+      {country && <AffiliateListings country={country} />}
       <section className="aff-wrap aff-section aff-faq" aria-labelledby="aff-faq-title"><h2 id="aff-faq-title">Affiliate questions</h2><details><summary>Can I join just as an Affiliate?</summary><p>The programme is intended for eligible adults and authorised organisations. A customer plan is not required to explore Affiliate Join.</p></details><details><summary>When can I request a payout?</summary><p>Payout depends on the current programme terms, cleared earnings and a verified payout destination for your country.</p></details><details><summary>Is this the same as ordinary member referrals?</summary><p>No. The Affiliate Programme uses its own eligibility, tracking and terms.</p></details></section>
     </div>
   );

@@ -150,6 +150,11 @@
 #affiliate-page #estimate .aff-result { display:grid; gap:0; margin-top:4px; padding:12px 20px; border-radius:10px; background:#e8f4ef; color:#145e46!important; font-size:15px; line-height:20px; font-weight:700!important; }
 #affiliate-page #estimate .aff-result strong { color:#145e46; font-size:27px; line-height:32px; font-weight:800!important; }
 #affiliate-page #estimate .aff-calculator .aff-small { color:#43566b; font-size:14px; line-height:20px; margin-top:2px!important; }
+#affiliate-page #estimate .aff-country-suggestion { color:#43566b; font-size:14px; line-height:20px; }
+.aff-listing-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.aff-listing-grid p { color:#43566b; }
+.aff-listing-grid a { display:inline-block; margin-top:12px; font-weight:700; text-decoration:underline; }
+@media (max-width:760px) { .aff-listing-grid { grid-template-columns:1fr; } }
 @media (max-width:760px) { #affiliate-page #estimate > .aff-wrap > div:first-child { display:block; } #affiliate-page #estimate .aff-calculator { height:auto; } }
 @media (max-width:700px) { #affiliate-page #estimate .aff-field-row { grid-template-columns:1fr; } }
 

@@ -5,13 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { CentreJoinLink, FamilySignupLink, SignInLink, TutorJoinLink } from "@/constants/plans";
-
-const countries = [
-  { code: "AU", label: "Australia" }, { code: "GB", label: "United Kingdom" },
-  { code: "US", label: "United States" }, { code: "CA", label: "Canada" },
-  { code: "NZ", label: "New Zealand" }, { code: "SG", label: "Singapore" },
-  { code: "PK", label: "Pakistan" }, { code: "OTHER", label: "Other country" },
-];
+import { AFFILIATE_COUNTRY_STORAGE_KEY, affiliateCountries, isAffiliateCountry } from "@/lib/affiliate-country";
 
 const roles = [
   { key: "parent", group: "Family account", title: "Parent or guardian", copy: "For school and home education. Add a learner, choose practice and follow progress.", action: "Join as a parent or guardian", href: FamilySignupLink, art: "/images/homepage/pathways/families.png" },
@@ -26,22 +20,25 @@ export default function JoinChooser() {
   const [chosenCountry, setChosenCountry] = useState<string | null>(null);
   const [affiliateType, setAffiliateType] = useState<"individual" | "organisation">("individual");
   const requested = params.get("country")?.toUpperCase();
-  const saved = mounted ? window.localStorage.getItem("attolearn-affiliate-country") : null;
-  const region = mounted ? Intl.DateTimeFormat().resolvedOptions().locale.split("-")[1]?.toUpperCase() : null;
-  const valid = (value: string | null | undefined) => countries.some((item) => item.code === value);
-  const country = chosenCountry ?? (valid(requested) ? requested! : valid(saved) ? saved! : valid(region) ? region! : "OTHER");
-  const countryName = countries.find((item) => item.code === country)?.label ?? "your country";
+  const saved = mounted ? window.localStorage.getItem(AFFILIATE_COUNTRY_STORAGE_KEY) : null;
+  const country = chosenCountry ?? (isAffiliateCountry(requested) ? requested : isAffiliateCountry(saved) ? saved : null);
+  const countryName = affiliateCountries.find((item) => item.code === country)?.label ?? "your country";
 
   function changeCountry(value: string) {
     setChosenCountry(value);
-    window.localStorage.setItem("attolearn-affiliate-country", value);
+    window.localStorage.setItem(AFFILIATE_COUNTRY_STORAGE_KEY, value);
+    if (affiliateMode) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("country", value);
+      window.history.replaceState(window.history.state, "", url);
+    }
   }
 
   if (affiliateMode) return <div id="join-page" className="join-affiliate-mode">
     <section className="join-hero"><div className="join-wrap"><p className="join-eyebrow">Affiliate account</p><h1>Join as an affiliate</h1><p className="join-intro">This is the affiliate-only version of Join. Choose how you would take part, then review the current programme terms for your country.</p></div></section>
-    <section className="join-wrap join-body"><div className="join-affiliate-panel"><label htmlFor="join-aff-country">Change country</label><select id="join-aff-country" value={country} onChange={(event) => changeCountry(event.target.value)}>{countries.map((item) => <option value={item.code} key={item.code}>{item.label}</option>)}</select>
+    <section className="join-wrap join-body"><div className="join-affiliate-panel"><label htmlFor="join-aff-country">Change country</label><select id="join-aff-country" value={country ?? ""} onChange={(event) => { if (isAffiliateCountry(event.target.value)) changeCountry(event.target.value); }}><option value="" disabled>Select your country</option>{affiliateCountries.map((item) => <option value={item.code} key={item.code}>{item.label}</option>)}</select>
       <fieldset><legend>Join as</legend><label><input type="radio" name="affiliate-type" checked={affiliateType === "individual"} onChange={() => setAffiliateType("individual")} /> Individual</label><label><input type="radio" name="affiliate-type" checked={affiliateType === "organisation"} onChange={() => setAffiliateType("organisation")} /> Organisation</label></fieldset>
-      <p role="status">Affiliate enrolment and current terms have not been verified for {countryName}. Account creation is not enabled on this page yet.</p><p>No customer plan, learner setup or payout details are needed to explore the programme. Existing eligible adults can use their current sign-in when enrolment opens.</p>
+      <p role="status">{country ? `Affiliate enrolment and current terms have not been verified for ${countryName}. Account creation is not enabled on this page yet.` : "Choose your country to check local Affiliate availability. Account creation is not enabled on this page yet."}</p><p>No customer plan, learner setup or payout details are needed to explore the programme. Existing eligible adults can use their current sign-in when enrolment opens.</p>
       <div className="join-affiliate-actions"><Link href="/affiliates" className="join-button">Back to Affiliates</Link><a href={SignInLink} className="join-button join-button-light">Existing account? Log in</a></div>
     </div></section>
   </div>;
