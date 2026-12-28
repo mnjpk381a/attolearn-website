@@ -1,0 +1,46 @@
+/* Scoped styles from the user-provided AA-6134 review draft. */
+
+#privacy-review{--ink:#172f37;--muted:#3c5a61;--dark:#123d45;--teal:#176663;--line:#c5dbd5;--paper:#fff}#privacy-review *{box-sizing:border-box}#privacy-review{margin:0;background:#f6fbfa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}#privacy-review a{color:#115e59;text-underline-offset:.14em}#privacy-review a:focus-visible,#privacy-review summary:focus-visible{outline:3px solid #2a47b8;outline-offset:3px}#privacy-review header{background:var(--dark);color:#fff;padding:2.5rem 1.25rem}#privacy-review header .frame{max-width:1020px;margin:auto}#privacy-review .label{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.77rem;color:#fee5a6}#privacy-review .tagline{color:#d9eeeb;max-width:62ch}#privacy-review h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.3em 0}#privacy-review .review{background:#fff2cf;border:1px solid #e9d59c;border-radius:12px;padding:.85rem 1rem;max-width:78ch}#privacy-review header .review{color:#382f1c;margin-top:1.25rem}#privacy-review .frame{width:min(1020px,calc(100% - 2rem));margin:auto}#privacy-review header .frame{width:100%}#privacy-review .policy-layout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:1.25rem;padding:1.7rem 0 3.5rem}#privacy-review .jump{align-self:start;background:#eaf5f2;padding:1.05rem;border-radius:16px;border:1px solid var(--line)}#privacy-review .jump ul{margin:.45rem 0 0;padding-left:1.1rem}#privacy-review .jump li{margin:.25rem 0}#privacy-review .jump a{text-decoration-thickness:1px}#privacy-review .terms,#privacy-review aside.memo{min-width:0;padding:clamp(1rem,3.8vw,2.4rem);background:var(--paper);border:1px solid var(--line);border-radius:16px}#privacy-review .terms>section{padding:.5em 0;border-bottom:1px solid #d5e4df;scroll-margin-top:1rem}#privacy-review .terms>section:last-child{border-bottom:0}#privacy-review h2{font-size:clamp(1.32rem,3vw,1.8rem);letter-spacing:-.025em;line-height:1.22}#privacy-review p{margin:.65em 0}#privacy-review li+li{margin-top:.33em}#privacy-review .terms p,#privacy-review .terms li,#privacy-review aside.memo{max-width:76ch}#privacy-review .sidebar-title{font-weight:850}#privacy-review .memo{margin:0 auto 2rem}#privacy-review .memo h2{margin-top:0}#privacy-review .checks{padding-left:1.35em}#privacy-review .checks li+li{margin-top:.8em}#privacy-review .small{font-size:.94rem;color:var(--muted)}#privacy-review .skip{position:absolute;top:-4em;left:.5rem;background:#fff;padding:.5rem}#privacy-review .skip:focus{top:.5rem}#privacy-review .links{display:flex;gap:.55em 1rem;flex-wrap:wrap}#privacy-review .links a{padding:.25em 0}
+@media(max-width:700px){#privacy-review .policy-layout{display:block}#privacy-review .jump{margin-bottom:1rem}#privacy-review .jump ul{columns:2}#privacy-review .jump li{break-inside:avoid}#privacy-review .terms,#privacy-review .memo{overflow-wrap:anywhere}}
+@media(max-width:380px){#privacy-review .jump ul{columns:1}}@media print{#privacy-review,#privacy-review header,#privacy-review .terms,#privacy-review .memo{background:#fff;color:#111}#privacy-review header{padding:0}#privacy-review .label,#privacy-review .tagline{color:#333}#privacy-review .jump,#privacy-review .skip{display:none}#privacy-review .policy-layout{display:block;width:100%;padding:0}#privacy-review .terms,#privacy-review .memo{border:0;padding:0;width:100%}#privacy-review .terms h2{break-after:avoid}#privacy-review .memo{break-before:page}}
+
+#privacy-review{min-height:100vh;}
+#privacy-review h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;letter-spacing:normal!important;font-weight:700!important;}
+#privacy-review h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;letter-spacing:-.025em!important;font-weight:700!important;}
+#privacy-review p{font-size:16px!important;line-height:1.65!important;}
+#privacy-review .label{font-size:.77rem!important;}
+#privacy-review .small{font-size:.94rem!important;}
+#privacy-review .review{background:#fff2cf;}
+#privacy-review header h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;}
+#privacy-review .terms>section>h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;margin:.83em 0!important;}
+#privacy-review .jump strong,#privacy-review .review strong,#privacy-review .terms strong{font-weight:800!important;}
+#privacy-review .jump ul{list-style:disc!important;padding-left:1.1rem!important;}
+#privacy-review .terms ul{list-style:disc!important;margin:1em 0!important;padding-left:40px!important;}
+#privacy-review .terms p,
+#privacy-review .terms li{max-width:none;}
+
+/* Match the shared public header's content edges. */
+#privacy-review header{padding-inline:0;}
+#privacy-review .frame,
+#privacy-review header .frame{
+  width:100%;
+  max-width:1232px;
+  margin-inline:auto;
+  padding-inline:12px;
+}
+@media (min-width:640px){
+  #privacy-review .frame,
+  #privacy-review header .frame{padding-inline:16px;}
+}
+@media (min-width:1024px){
+  #privacy-review .frame,
+  #privacy-review header .frame{padding-inline:24px;}
+
+  #privacy-review .policy-layout{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+
+  #privacy-review .terms{
+    padding-inline:24px;
+  }
+}
