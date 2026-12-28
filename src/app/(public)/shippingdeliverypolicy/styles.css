@@ -1,0 +1,60 @@
+/* Scoped styles from the user-provided AA-6138 review draft. */
+
+#delivery-review{--ink:#172f37;--muted:#3c5a61;--dark:#123d45;--teal:#176663;--line:#c5dbd5;--paper:#fff}#delivery-review *{box-sizing:border-box}#delivery-review{margin:0;background:#f6fbfa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}#delivery-review a{color:#115e59;text-underline-offset:.14em}#delivery-review a:focus-visible,#delivery-review summary:focus-visible{outline:3px solid #2a47b8;outline-offset:3px}#delivery-review header{background:var(--dark);color:#fff;padding:2.5rem 1.25rem}#delivery-review header .frame{max-width:1020px;margin:auto}#delivery-review .label{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.77rem;color:#fee5a6}#delivery-review .tagline{color:#d9eeeb;max-width:62ch}#delivery-review h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.3em 0}#delivery-review .review{background:#fff2cf;border:1px solid #e9d59c;border-radius:12px;padding:.85rem 1rem;max-width:78ch}#delivery-review header .review{color:#382f1c;margin-top:1.25rem}#delivery-review .frame{width:min(1020px,calc(100% - 2rem));margin:auto}#delivery-review header .frame{width:100%}#delivery-review .policy-layout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:1.25rem;padding:1.7rem 0 3.5rem}#delivery-review .jump{align-self:start;background:#eaf5f2;padding:1.05rem;border-radius:16px;border:1px solid var(--line)}#delivery-review .jump ul{margin:.45rem 0 0;padding-left:1.1rem}#delivery-review .jump li{margin:.25rem 0}#delivery-review .jump a{text-decoration-thickness:1px}#delivery-review .terms,#delivery-review aside.memo{min-width:0;padding:clamp(1rem,3.8vw,2.4rem);background:var(--paper);border:1px solid var(--line);border-radius:16px}#delivery-review .terms>section{padding:.5em 0;border-bottom:1px solid #d5e4df;scroll-margin-top:1rem}#delivery-review .terms>section:last-child{border-bottom:0}#delivery-review h2{font-size:clamp(1.32rem,3vw,1.8rem);letter-spacing:-.025em;line-height:1.22}#delivery-review p{margin:.65em 0}#delivery-review li+li{margin-top:.33em}#delivery-review .terms p,#delivery-review .terms li,#delivery-review aside.memo{max-width:76ch}#delivery-review .sidebar-title{font-weight:850}#delivery-review .memo{margin:0 auto 2rem}#delivery-review .memo h2{margin-top:0}#delivery-review .checks{padding-left:1.35em}#delivery-review .checks li+li{margin-top:.8em}#delivery-review .small{font-size:.94rem;color:var(--muted)}#delivery-review .skip{position:absolute;top:-4em;left:.5rem;background:#fff;padding:.5rem}#delivery-review .skip:focus{top:.5rem}#delivery-review .links{display:flex;gap:.55em 1rem;flex-wrap:wrap}#delivery-review .links a{padding:.25em 0}
+@media(max-width:700px){#delivery-review .policy-layout{display:block}#delivery-review .jump{margin-bottom:1rem}#delivery-review .jump ul{columns:2}#delivery-review .jump li{break-inside:avoid}#delivery-review .terms,#delivery-review .memo{overflow-wrap:anywhere}}
+@media(max-width:380px){#delivery-review .jump ul{columns:1}}@media print{#delivery-review,#delivery-review header,#delivery-review .terms,#delivery-review .memo{background:#fff;color:#111}#delivery-review header{padding:0}#delivery-review .label,#delivery-review .tagline{color:#333}#delivery-review .jump,#delivery-review .skip{display:none}#delivery-review .policy-layout{display:block;width:100%;padding:0}#delivery-review .terms,#delivery-review .memo{border:0;padding:0;width:100%}#delivery-review .terms h2{break-after:avoid}#delivery-review .memo{break-before:page}}
+
+#delivery-review .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.1rem}#delivery-review .hero-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.6rem .95rem;border-radius:10px;color:white;border:1px solid #99c9be;font-weight:750;text-decoration:none}#delivery-review .hero-actions a.primary{background:#feebbc;color:#17383b;border-color:#feebbc}#delivery-review .hero-actions a:hover{text-decoration:underline}#delivery-review .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0;padding:0;list-style:none}#delivery-review .cards li{margin:0;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#f3faf7}#delivery-review .cards .pending{background:#fff7e5;border-color:#ebd9b0}#delivery-review .cards .failed{background:#fff3ee;border-color:#e8cfc5}#delivery-review .cards strong{display:block;margin-bottom:.3rem}#delivery-review .channel{border-radius:12px;padding:.8rem .95rem;background:#f0f8f6}#delivery-review .help-box{padding:.85rem 1rem;border-radius:12px;background:#eaf5f2}#delivery-review .help-box ul{padding-left:1.2em}#delivery-review .help-box a{font-weight:750}
+@media(max-width:895px){#delivery-review .cards{grid-template-columns:1fr}#delivery-review .cards li{padding:.75rem}#delivery-review .cards strong{display:inline;margin-right:.15rem}}@media print{#delivery-review .hero-actions{display:none}#delivery-review .cards{display:block}#delivery-review .cards li{break-inside:avoid;margin-bottom:.25rem}} 
+#delivery-review{min-height:100vh;}
+#delivery-review h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;letter-spacing:normal!important;font-weight:700!important;}
+#delivery-review h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;letter-spacing:-.025em!important;font-weight:700!important;}
+#delivery-review p{font-size:16px!important;line-height:1.65!important;}
+#delivery-review .label{font-size:.77rem!important;}
+#delivery-review .small{font-size:.94rem!important;}
+#delivery-review .review{background:#fff2cf;}
+#delivery-review header h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;}
+#delivery-review .terms>section>h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;margin:.83em 0!important;}
+#delivery-review .jump strong,#delivery-review .review strong,#delivery-review .terms strong{font-weight:800!important;}
+#delivery-review .jump ul{list-style:disc!important;padding-left:1.1rem!important;}
+#delivery-review .terms ul{list-style:disc!important;margin:1em 0!important;padding-left:40px!important;}
+#delivery-review .terms p,
+#delivery-review .terms li{max-width:none;}
+#delivery-review a{
+  text-decoration-line:underline!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:.14em;
+}
+
+/* Match the shared public header's content edges. */
+#delivery-review header{padding-inline:0;}
+#delivery-review .frame,
+#delivery-review header .frame{
+  width:100%;
+  max-width:1232px;
+  margin-inline:auto;
+  padding-inline:12px;
+}
+@media (min-width:640px){
+  #delivery-review .frame,
+  #delivery-review header .frame{padding-inline:16px;}
+}
+@media (min-width:1024px){
+  #delivery-review .frame,
+  #delivery-review header .frame{padding-inline:24px;}
+
+  #delivery-review .policy-layout{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+
+  #delivery-review .terms{
+    padding-inline:24px;
+  }
+}
+
+#delivery-review .hero-actions a{text-decoration:none!important;}
+#delivery-review .hero-actions a:hover{text-decoration:underline!important;}
+#delivery-review .terms ul.cards{list-style:none!important;padding:0!important;margin:1rem 0!important;}
+#delivery-review .terms .cards li{margin:0;padding:.8rem;}
+#delivery-review .help-box ul{padding-left:1.2em!important;}
+#delivery-review .terms>section{scroll-margin-top:6rem;}
