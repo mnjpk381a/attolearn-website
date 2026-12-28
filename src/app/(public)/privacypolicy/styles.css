@@ -18,6 +18,11 @@
 #privacy-review .terms ul{list-style:disc!important;margin:1em 0!important;padding-left:40px!important;}
 #privacy-review .terms p,
 #privacy-review .terms li{max-width:none;}
+#privacy-review a{
+  text-decoration-line:underline!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:.14em;
+}
 
 /* Match the shared public header's content edges. */
 #privacy-review header{padding-inline:0;}
