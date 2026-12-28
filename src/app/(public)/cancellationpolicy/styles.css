@@ -1,0 +1,53 @@
+/* Scoped styles from the user-provided AA-6137 review draft. */
+
+#cancellation-review{--ink:#172f37;--muted:#3c5a61;--dark:#123d45;--teal:#176663;--line:#c5dbd5;--paper:#fff}#cancellation-review *{box-sizing:border-box}#cancellation-review{margin:0;background:#f6fbfa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}#cancellation-review a{color:#115e59;text-underline-offset:.14em}#cancellation-review a:focus-visible,#cancellation-review summary:focus-visible{outline:3px solid #2a47b8;outline-offset:3px}#cancellation-review header{background:var(--dark);color:#fff;padding:2.5rem 1.25rem}#cancellation-review header .frame{max-width:1020px;margin:auto}#cancellation-review .label{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.77rem;color:#fee5a6}#cancellation-review .tagline{color:#d9eeeb;max-width:62ch}#cancellation-review h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.3em 0}#cancellation-review .review{background:#fff2cf;border:1px solid #e9d59c;border-radius:12px;padding:.85rem 1rem;max-width:78ch}#cancellation-review header .review{color:#382f1c;margin-top:1.25rem}#cancellation-review .frame{width:min(1020px,calc(100% - 2rem));margin:auto}#cancellation-review header .frame{width:100%}#cancellation-review .policy-layout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:1.25rem;padding:1.7rem 0 3.5rem}#cancellation-review .jump{align-self:start;background:#eaf5f2;padding:1.05rem;border-radius:16px;border:1px solid var(--line)}#cancellation-review .jump ul{margin:.45rem 0 0;padding-left:1.1rem}#cancellation-review .jump li{margin:.25rem 0}#cancellation-review .jump a{text-decoration-thickness:1px}#cancellation-review .terms,#cancellation-review aside.memo{min-width:0;padding:clamp(1rem,3.8vw,2.4rem);background:var(--paper);border:1px solid var(--line);border-radius:16px}#cancellation-review .terms>section{padding:.5em 0;border-bottom:1px solid #d5e4df;scroll-margin-top:1rem}#cancellation-review .terms>section:last-child{border-bottom:0}#cancellation-review h2{font-size:clamp(1.32rem,3vw,1.8rem);letter-spacing:-.025em;line-height:1.22}#cancellation-review p{margin:.65em 0}#cancellation-review li+li{margin-top:.33em}#cancellation-review .terms p,#cancellation-review .terms li,#cancellation-review aside.memo{max-width:76ch}#cancellation-review .sidebar-title{font-weight:850}#cancellation-review .memo{margin:0 auto 2rem}#cancellation-review .memo h2{margin-top:0}#cancellation-review .checks{padding-left:1.35em}#cancellation-review .checks li+li{margin-top:.8em}#cancellation-review .small{font-size:.94rem;color:var(--muted)}#cancellation-review .skip{position:absolute;top:-4em;left:.5rem;background:#fff;padding:.5rem}#cancellation-review .skip:focus{top:.5rem}#cancellation-review .links{display:flex;gap:.55em 1rem;flex-wrap:wrap}#cancellation-review .links a{padding:.25em 0}
+@media(max-width:700px){#cancellation-review .policy-layout{display:block}#cancellation-review .jump{margin-bottom:1rem}#cancellation-review .jump ul{columns:2}#cancellation-review .jump li{break-inside:avoid}#cancellation-review .terms,#cancellation-review .memo{overflow-wrap:anywhere}}
+@media(max-width:380px){#cancellation-review .jump ul{columns:1}}@media print{#cancellation-review,#cancellation-review header,#cancellation-review .terms,#cancellation-review .memo{background:#fff;color:#111}#cancellation-review header{padding:0}#cancellation-review .label,#cancellation-review .tagline{color:#333}#cancellation-review .jump,#cancellation-review .skip{display:none}#cancellation-review .policy-layout{display:block;width:100%;padding:0}#cancellation-review .terms,#cancellation-review .memo{border:0;padding:0;width:100%}#cancellation-review .terms h2{break-after:avoid}#cancellation-review .memo{break-before:page}}
+
+#cancellation-review{min-height:100vh;}
+#cancellation-review h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;letter-spacing:normal!important;font-weight:700!important;}
+#cancellation-review h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;letter-spacing:-.025em!important;font-weight:700!important;}
+#cancellation-review p{font-size:16px!important;line-height:1.65!important;}
+#cancellation-review .label{font-size:.77rem!important;}
+#cancellation-review .small{font-size:.94rem!important;}
+#cancellation-review .review{background:#fff2cf;}
+#cancellation-review header h1{font-size:clamp(2rem,6vw,3.8rem)!important;line-height:1.04!important;}
+#cancellation-review .terms>section>h2{font-size:clamp(1.32rem,3vw,1.8rem)!important;line-height:1.22!important;margin:.83em 0!important;}
+#cancellation-review .jump strong,#cancellation-review .review strong,#cancellation-review .terms strong{font-weight:800!important;}
+#cancellation-review .jump ul{list-style:disc!important;padding-left:1.1rem!important;}
+#cancellation-review .terms ul{list-style:disc!important;margin:1em 0!important;padding-left:40px!important;}
+#cancellation-review .terms p,
+#cancellation-review .terms li{max-width:none;}
+#cancellation-review a{
+  text-decoration-line:underline!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:.14em;
+}
+
+/* Match the shared public header's content edges. */
+#cancellation-review header{padding-inline:0;}
+#cancellation-review .frame,
+#cancellation-review header .frame{
+  width:100%;
+  max-width:1232px;
+  margin-inline:auto;
+  padding-inline:12px;
+}
+@media (min-width:640px){
+  #cancellation-review .frame,
+  #cancellation-review header .frame{padding-inline:16px;}
+}
+@media (min-width:1024px){
+  #cancellation-review .frame,
+  #cancellation-review header .frame{padding-inline:24px;}
+
+  #cancellation-review .policy-layout{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+
+  #cancellation-review .terms{
+    padding-inline:24px;
+  }
+}
+
+#cancellation-review .terms h3{font-size:1.17em!important;font-weight:700!important;line-height:1.35!important;margin:1em 0!important;}
