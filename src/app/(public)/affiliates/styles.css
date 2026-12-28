@@ -124,6 +124,7 @@
 #affiliate-page #estimate > .aff-wrap > div:first-child { display:flex; flex-direction:column; }
 #affiliate-page #estimate .aff-guide { flex:1; }
 #affiliate-page #estimate .aff-calculator { height:100%; }
+#affiliate-page #estimate .aff-calculator { align-content:start; grid-auto-rows:max-content; }
 #affiliate-page #estimate h2 { margin-bottom:8px; }
 #affiliate-page #estimate > .aff-wrap > div:first-child > p:not(.aff-eyebrow) { color:#43566b; font-size:17px; line-height:25px; }
 #affiliate-page #estimate .aff-guide { margin-top:28px; padding:22px; border:1px solid #dbe5e8; border-radius:16px; }
@@ -139,6 +140,7 @@
 #affiliate-page #estimate .aff-calculator label { display:block; color:#14263e; font-size:15px; line-height:21px; }
 #affiliate-page #estimate .aff-calculator :is(input,select) { min-height:45px; padding:9px 12px; border:1px solid #c7d5e2; border-radius:8px; background:#f9fbfd; color:#14263e; font:inherit; }
 #affiliate-page #estimate .aff-calculator > select { background:#fff; }
+#affiliate-page #estimate .aff-calculator > select { height:45px!important; max-height:45px; align-self:start; }
 #affiliate-page #estimate .aff-market-note { padding:4px 0 10px; border-bottom:1px solid #e0e9ef; color:#43566b; font-size:14px; line-height:21px; }
 #affiliate-page #estimate .aff-fields { display:grid; gap:10px; min-width:0; }
 #affiliate-page #estimate .aff-fields legend { color:#005d66; font-size:17px; line-height:24px; margin-bottom:8px; }

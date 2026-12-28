@@ -16,11 +16,6 @@ const countries = [
 
 type Country = (typeof countries)[number]["code"];
 
-function detectedCountry(): Country {
-  const region = Intl.DateTimeFormat().resolvedOptions().locale.split("-")[1]?.toUpperCase();
-  return countries.find((country) => country.code === region)?.code ?? "OTHER";
-}
-
 function joinHref(country: Country) {
   return `/join?role=affiliate&country=${encodeURIComponent(country)}`;
 }
@@ -28,8 +23,8 @@ function joinHref(country: Country) {
 export default function AffiliatesPage() {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [chosenCountry, setChosenCountry] = useState<Country | null>(null);
-  const saved = mounted ? window.localStorage.getItem("attolearn-affiliate-country") : null;
-  const country = chosenCountry ?? (mounted ? countries.find((item) => item.code === saved)?.code ?? detectedCountry() : "OTHER");
+  const saved = mounted ? window.localStorage.getItem("attolearn-affiliate-country-v2") : null;
+  const country = chosenCountry ?? (mounted ? countries.find((item) => item.code === saved)?.code ?? "AU" : "AU");
   const [count, setCount] = useState(10);
   const [basis, setBasis] = useState<"monthly" | "annual">("monthly");
   const [receipt, setReceipt] = useState(10);
@@ -40,7 +35,7 @@ export default function AffiliatesPage() {
 
   function changeCountry(value: Country) {
     setChosenCountry(value);
-    window.localStorage.setItem("attolearn-affiliate-country", value);
+    window.localStorage.setItem("attolearn-affiliate-country-v2", value);
   }
 
   return (
