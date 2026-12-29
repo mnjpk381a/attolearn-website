@@ -26,7 +26,7 @@ export default function SafetyAndTrustPage() {
         <p>Know who can see your child&apos;s learning, how we check what they practise, and where to go if something concerns you.</p>
         <div className="safety-actions"><a className="safety-button primary" href="#report">Report a safety concern ↗</a><a className="safety-button outline" href="#parent-controls">See parent controls ↓</a></div>
       </div>
-      <Image className="safety-hero-image" src="/images/safety-and-trust/generated/safety-hero-v2.png" alt="Parent and learner using AttoLearn together" width={760} height={620} priority />
+      <Image className="safety-hero-image" src="/images/safety-and-trust/generated/safety-hero-v2.png" alt="Illustrated stack of safety and privacy controls with a shield and labelled cards" width={760} height={620} priority />
     </div></section>
     <nav className="safety-index safety-wrap" aria-label="On this page"><strong>On this page</strong><a href="#parent-controls">Parent controls</a><a href="#learning">Learning safeguards</a><a href="#child-experience">Learner experience</a><a href="#report">Get help</a><a href="#policies">Policies</a></nav>
     <section className="safety-wrap safety-section" id="parent-controls" tabIndex={-1} aria-labelledby="parent-heading">

@@ -17,15 +17,16 @@ export default function JoinChooser() {
   const params = useSearchParams();
   const affiliateMode = params.get("role") === "affiliate";
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
-  const [chosenCountry, setChosenCountry] = useState<string | null>(null);
+  const [chosenCountry, setChosenCountry] = useState<{ from: string | undefined; value: string } | null>(null);
   const [affiliateType, setAffiliateType] = useState<"individual" | "organisation">("individual");
   const requested = params.get("country")?.toUpperCase();
   const saved = mounted ? window.localStorage.getItem(AFFILIATE_COUNTRY_STORAGE_KEY) : null;
-  const country = chosenCountry ?? (isAffiliateCountry(requested) ? requested : isAffiliateCountry(saved) ? saved : null);
+  const manualCountry = chosenCountry && (chosenCountry.from === requested || chosenCountry.value === requested) ? chosenCountry.value : null;
+  const country = manualCountry ?? (isAffiliateCountry(requested) ? requested : isAffiliateCountry(saved) ? saved : null);
   const countryName = affiliateCountries.find((item) => item.code === country)?.label ?? "your country";
 
   function changeCountry(value: string) {
-    setChosenCountry(value);
+    setChosenCountry({ from: requested, value });
     window.localStorage.setItem(AFFILIATE_COUNTRY_STORAGE_KEY, value);
     if (affiliateMode) {
       const url = new URL(window.location.href);

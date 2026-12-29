@@ -24,7 +24,7 @@ export default function StartHereSamples() {
   function reset() { clear(); requestAnimationFrame(() => firstChoice.current?.focus()); }
 
   return (
-    <section className="sg-samples" id="try-a-question" aria-labelledby="sg-samples-heading">
+    <section className="sg-samples" id="try-a-question" tabIndex={-1} aria-labelledby="sg-samples-heading">
       <div className="sg-wrap">
         <div className="sg-samples-heading">
           <div><p className="sg-eyebrow">Try AttoLearn</p><h2 id="sg-samples-heading">Three quick questions. Pick one.</h2><p>No signup. Your answers stay on this page.</p></div>
