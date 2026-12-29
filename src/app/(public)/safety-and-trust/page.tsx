@@ -29,14 +29,14 @@ export default function SafetyAndTrustPage() {
       <Image className="safety-hero-image" src="/images/safety-and-trust/generated/safety-hero-v2.png" alt="Parent and learner using AttoLearn together" width={760} height={620} priority />
     </div></section>
     <nav className="safety-index safety-wrap" aria-label="On this page"><strong>On this page</strong><a href="#parent-controls">Parent controls</a><a href="#learning">Learning safeguards</a><a href="#child-experience">Learner experience</a><a href="#report">Get help</a><a href="#policies">Policies</a></nav>
-    <section className="safety-wrap safety-section" id="parent-controls" aria-labelledby="parent-heading">
+    <section className="safety-wrap safety-section" id="parent-controls" tabIndex={-1} aria-labelledby="parent-heading">
       <p className="safety-label"><strong>01 · Access and permissions</strong></p><h2 id="parent-heading">You decide who has access</h2>
       <p className="safety-intro">A child does not create their own account. A parent or guardian sets up the learner profile. The learner then uses a separate sign-in.</p>
       <div className="safety-steps">{steps.map(([title, body], i) => <article key={title}><span className="safety-number">{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
       <h3 className="safety-subheading">What each person can do</h3><div className="safety-roles">{roles.map(([title, body]) => <article key={title}><h4>{title}</h4><p>{body}</p></article>)}</div>
       <p className="safety-note">Account or access decisions requiring judgement are reviewed by a person.</p>
     </section>
-    <section className="safety-learning" id="learning" aria-labelledby="learning-heading"><div className="safety-wrap safety-section">
+    <section className="safety-learning" id="learning" tabIndex={-1} aria-labelledby="learning-heading"><div className="safety-wrap safety-section">
       <p className="safety-label"><strong>02 · Content and recommendations</strong></p><h2 id="learning-heading">What shapes the next question?</h2>
       <p className="safety-intro">The team uses checks to improve learning materials. A separate set of learning rules uses your child&apos;s goals and practice to suggest what to work on next.</p>
       <div className="safety-panels"><article><span className="safety-panel-label">Before practice</span><h3>How we check learning material</h3>
@@ -46,16 +46,16 @@ export default function SafetyAndTrustPage() {
         <p>The Practice Engine uses approved questions and follows rules based on the learner&apos;s goals and practice results. It suggests what to try next without generating new questions, locking topics or changing permissions.</p>
       </article></div>
     </div></section>
-    <section className="safety-wrap safety-section" id="child-experience" aria-labelledby="experience-heading"><p className="safety-label"><strong>03 · What a learner sees</strong></p><h2 id="experience-heading">Support without pressure</h2>
+    <section className="safety-wrap safety-section" id="child-experience" tabIndex={-1} aria-labelledby="experience-heading"><p className="safety-label"><strong>03 · What a learner sees</strong></p><h2 id="experience-heading">Support without pressure</h2>
       <p className="safety-intro">A learner sees a question, useful feedback and a manageable next step. A wrong answer is a chance to use a hint or try another way.</p>
       <div className="safety-experience">{experience.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
-    <section className="safety-report" id="report" aria-labelledby="report-heading"><div className="safety-wrap safety-report-grid"><div><p className="safety-label"><strong>04 · Getting help</strong></p><h2 id="report-heading">Something doesn&apos;t feel right?</h2>
+    <section className="safety-report" id="report" tabIndex={-1} aria-labelledby="report-heading"><div className="safety-wrap safety-report-grid"><div><p className="safety-label"><strong>04 · Getting help</strong></p><h2 id="report-heading">Something doesn&apos;t feel right?</h2>
       <p>Tell us if a question seems unsuitable or someone appears to have access they should not. Describe what happened and the page or activity you saw.</p>
       <p>Please leave out a child&apos;s identifying details, passwords, sign-in codes and payment information.</p></div>
       <aside className="safety-report-box" aria-label="Reporting options"><a className="safety-button primary" href="mailto:support@attolearn.com?subject=Safety%20concern">Report a safety concern ↗</a><p>Email <a href="mailto:support@attolearn.com">support@attolearn.com</a></p><Link href="/contact">Contact &amp; Locations →</Link></aside>
     </div></section>
-    <section className="safety-wrap safety-section" id="policies" aria-labelledby="policies-heading"><p className="safety-label"><strong>05 · Formal documents</strong></p><h2 id="policies-heading">Read the policies</h2><p className="safety-intro">This page gives a plain-English overview. Formal details are in the policy documents.</p>
+    <section className="safety-wrap safety-section" id="policies" tabIndex={-1} aria-labelledby="policies-heading"><p className="safety-label"><strong>05 · Formal documents</strong></p><h2 id="policies-heading">Read the policies</h2><p className="safety-intro">This page gives a plain-English overview. Formal details are in the policy documents.</p>
       <div className="safety-policy-grid"><Link href="/privacypolicy"><strong>Privacy Policy ↗</strong><span>Information about data and privacy.</span></Link><Link href="/termsofservice"><strong>Terms of Use ↗</strong><span>Terms for using AttoLearn.</span></Link></div>
     </section>
   </main>;

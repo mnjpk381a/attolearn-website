@@ -10,21 +10,26 @@ export default function AffiliateListings({ country }: { country: AffiliateCount
 
   useEffect(() => {
     if (country === "OTHER") return;
-    const controller = new AbortController();
-    const load = () => { void fetch(`/api/affiliate-listings?country=${encodeURIComponent(country)}`, { cache: "no-store", signal: controller.signal })
+    let controller: AbortController | null = null;
+    const load = () => {
+      controller?.abort();
+      controller = new AbortController();
+      const request = controller;
+      setListing(null);
+      void fetch(`/api/affiliate-listings?country=${encodeURIComponent(country)}`, { cache: "no-store", signal: request.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Directory unavailable");
         const data: unknown = await response.json();
         if (!data || typeof data !== "object") throw new Error("Invalid directory response");
         const result = data as Record<string, unknown>;
         if (result.status !== "ready" || !Array.isArray(result.profiles)) throw new Error("Unverified directory");
-        setListing({ country, profiles: result.profiles as Profile[] });
+        if (!request.signal.aborted) setListing({ country, profiles: result.profiles as Profile[] });
       })
-      .catch(() => { if (!controller.signal.aborted) setListing({ country, profiles: [] }); }); };
+      .catch(() => { if (!request.signal.aborted) setListing({ country, profiles: [] }); }); };
     load();
     const onFocus = () => load();
     window.addEventListener("focus", onFocus);
-    return () => { controller.abort(); window.removeEventListener("focus", onFocus); };
+    return () => { controller?.abort(); window.removeEventListener("focus", onFocus); };
   }, [country]);
 
   if (country === "OTHER" || listing?.country !== country || listing.profiles.length === 0) return null;

@@ -70,9 +70,9 @@ export default function CurriculumExplorer({ audience = "", learnerView = false 
   const displaySubjects = learnerView || audience === "tutor" || audience === "centre" ? [subjects[1], subjects[0], subjects[2]] : subjects;
   const curriculumLabel = curriculumOption?.name ?? "Australian Curriculum v9";
 
-  function chooseCountry(next: CoverageCountry) { setCountry(next); setCurriculum(next === "AU" ? curriculumOption?.id ?? "" : ""); setGuestYears([]); setLoading(next === "AU" && Boolean(curriculumOption)); setYear(null); }
-  function chooseCurriculum(next: string) { setCurriculum(next); setGuestYears([]); setLoading(Boolean(next)); setYear(null); }
-  function chooseSubject(next: CoverageSubject) { setSubject(next); setGuestYears([]); setYear(null); setLoading(Boolean(curriculum)); }
+  function chooseCountry(next: CoverageCountry) { setCountry(next); setCurriculum(next === "AU" ? curriculumOption?.id ?? "" : ""); setGuestYears([]); setLoading(next === "AU" && Boolean(curriculumOption)); }
+  function chooseCurriculum(next: string) { setCurriculum(next); setGuestYears([]); setLoading(Boolean(next)); }
+  function chooseSubject(next: CoverageSubject) { setSubject(next); setGuestYears([]); setLoading(Boolean(curriculum)); }
 
   return <section className="ce" aria-labelledby={audience ? undefined : "ce-title"}><div className="ce-wrap">
     {!audience && <div className="ce-intro"><h1 id="ce-title">Curriculum Coverage</h1><p>Explore Maths, English and Science from Foundation or Kindergarten through Year 10, using local year names where applicable. The filters show the scope you can browse, not a promise of content for every combination.</p></div>}

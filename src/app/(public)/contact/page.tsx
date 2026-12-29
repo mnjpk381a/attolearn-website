@@ -73,7 +73,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="contact-offices" id="office-locations" aria-labelledby="office-title">
+      <section className="contact-offices" id="office-locations" tabIndex={-1} aria-labelledby="office-title">
         <div className="contact-wrap">
           <h2 id="office-title">Office locations</h2>
           <p className="contact-section-intro">These are office addresses, not walk-in support locations. For help with AttoLearn, use the support options above.</p>

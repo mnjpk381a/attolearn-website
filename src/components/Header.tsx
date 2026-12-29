@@ -94,7 +94,7 @@ export default function Header() {
                     <button
                       ref={(node) => { desktopDropdownRefs.current[key] = node; }}
                       type="button"
-                      onClick={() => setOpenDropdown(isOpen ? null : key)}
+                      onClick={() => setOpenDropdown(key)}
                       aria-expanded={isOpen}
                       className="whitespace-nowrap rounded-md px-1.5 py-2 text-[13px] font-semibold text-[#172d42] transition hover:bg-[#ecf7f5] hover:text-[#075d65] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#077784]"
                     >

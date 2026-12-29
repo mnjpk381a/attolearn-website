@@ -15,6 +15,7 @@
 /* Section 02 follows the approved two-card reference layout. */
 .safety-learning{background:#fffcf4;border-block:1px solid #efe4cc}
 .safety-learning .safety-section{padding-block:clamp(32px,5vw,70px)}
+.safety-page :is(#parent-controls,#learning,#child-experience,#report,#policies){scroll-margin-top:96px}
 .safety-learning .safety-label{font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
 .safety-learning .safety-intro{max-width:68ch;color:#36525b;margin-bottom:22px}
 .safety-panels{gap:16px}
