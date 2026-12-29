@@ -1,6 +1,7 @@
 import { policyHtml } from "./policy-html";
+import PolicyContent from "@/components/PolicyContent";
 import "./styles.css";
 
 export default function PrivacyPolicyPage() {
-  return <div id="privacy-review" dangerouslySetInnerHTML={{ __html: policyHtml }} />;
+  return <PolicyContent id="privacy-review" html={policyHtml} />;
 }

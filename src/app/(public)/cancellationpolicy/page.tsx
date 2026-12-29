@@ -1,6 +1,7 @@
 import { cancellationHtml } from "./policy-html";
+import PolicyContent from "@/components/PolicyContent";
 import "./styles.css";
 
 export default function CancellationPolicyPage() {
-  return <div id="cancellation-review" dangerouslySetInnerHTML={{ __html: cancellationHtml }} />;
+  return <PolicyContent id="cancellation-review" html={cancellationHtml} />;
 }

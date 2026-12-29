@@ -1,6 +1,7 @@
 import { deliveryHtml } from "./policy-html";
+import PolicyContent from "@/components/PolicyContent";
 import "./styles.css";
 
 export default function ShippingDeliveryPolicyPage() {
-  return <div id="delivery-review" dangerouslySetInnerHTML={{ __html: deliveryHtml }} />;
+  return <PolicyContent id="delivery-review" html={deliveryHtml} />;
 }

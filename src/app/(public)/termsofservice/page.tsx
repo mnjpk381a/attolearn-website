@@ -1,6 +1,7 @@
 import { termsHtml } from "./policy-html";
+import PolicyContent from "@/components/PolicyContent";
 import "./styles.css";
 
 export default function TermsOfServicePage() {
-  return <div id="terms-review" dangerouslySetInnerHTML={{ __html: termsHtml }} />;
+  return <PolicyContent id="terms-review" html={termsHtml} />;
 }

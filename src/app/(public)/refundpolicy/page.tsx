@@ -1,6 +1,7 @@
 import { refundHtml } from "./policy-html";
+import PolicyContent from "@/components/PolicyContent";
 import "./styles.css";
 
 export default function RefundPolicyPage() {
-  return <div id="refund-review" dangerouslySetInnerHTML={{ __html: refundHtml }} />;
+  return <PolicyContent id="refund-review" html={refundHtml} />;
 }
