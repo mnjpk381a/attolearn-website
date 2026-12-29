@@ -1,6 +1,7 @@
 import { siteOrigin, jsonLd } from "@/lib/seo/config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PublicContentLinks from "@/components/PublicContentLinks";
 
 export default function RootLayout({
   children,
@@ -36,7 +37,7 @@ export default function RootLayout({
         />
       )}
       <Header />
-      <main className="public-site pt-16 sm:pt-19">{children}</main>
+      <PublicContentLinks>{children}</PublicContentLinks>
       <Footer />
     </>
   );
