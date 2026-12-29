@@ -47,7 +47,7 @@ export const navItems: NavItem[] = [
     label: "Help",
     children: [
       { label: "FAQ", href: "/faq" },
-      { label: "Start Here", href: "/start-here" },
+      { label: "Start Here", href: "/join" },
       { label: "Safety & Trust", href: "/safety-and-trust" },
       { label: "Contact & Locations", href: "/contact" },
     ],

@@ -38,7 +38,7 @@
         {
           "id": "family-tutor",
           "question": "Can I find a tutor through AttoLearn?",
-          "answer": "Yes. Browse tutor profiles and moderated reviews. You decide whom to contact and whether to approve a link to your child."
+          "answer": "Public tutor and centre profiles are not available in this preview yet. <a href=\"/find-a-tutor\">Check Find a Tutor for current availability</a>. You decide whether to approve a tutor connection to your child."
         },
         {
           "id": "family-reward",
@@ -96,7 +96,7 @@
         {
           "id": "practice-tools",
           "question": "Where do I find examples, explanations or videos?",
-          "answer": "Open the lesson reader for illustrated explanations and step-by-step solved examples. Watch an approved lesson video where it’s available for the topic, then try practice."
+          "answer": "Open the lesson reader for illustrated explanations and step-by-step solved examples. Watch an approved lesson video where it’s available for the topic, then try practice. <a href=\"/adaptive-learning#learn-first\">Try a lesson example</a>."
         },
         {
           "id": "profile-avatar",

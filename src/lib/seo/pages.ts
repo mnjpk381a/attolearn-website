@@ -130,9 +130,9 @@ export const searchPages: SearchPage[] = [
   },
   {
     path: "/shippingdeliverypolicy",
-    title: "AttoLearn shipping and delivery policy",
+    title: "AttoLearn Digital Access & Delivery",
     description:
-      "Read AttoLearn’s shipping and delivery policy for service and delivery information.",
+      "Read AttoLearn’s Digital Access & Delivery policy for online access and delivery information.",
     published: true,
     parent: "/",
     related: ["/contact"],

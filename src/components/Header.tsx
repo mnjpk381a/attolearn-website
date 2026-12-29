@@ -18,6 +18,9 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const desktopDropdownRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileDropdownRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileMenuRef = useRef<HTMLButtonElement | null>(null);
 
   // close dropdown on outside click
   useEffect(() => {
@@ -32,13 +35,21 @@ export default function Header() {
   useEffect(() => {
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMobileOpen(false);
+        if (openDropdown) {
+          (mobileOpen ? mobileDropdownRefs.current[openDropdown] : desktopDropdownRefs.current[openDropdown])?.focus();
+        } else if (mobileOpen) {
+          mobileMenuRef.current?.focus();
+        } else {
+          return;
+        }
+        event.preventDefault();
+        if (!openDropdown) setMobileOpen(false);
         setOpenDropdown(null);
       }
     };
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
-  }, []);
+  }, [mobileOpen, openDropdown]);
 
   return (
     <header
@@ -81,6 +92,7 @@ export default function Header() {
                     onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <button
+                      ref={(node) => { desktopDropdownRefs.current[key] = node; }}
                       type="button"
                       onClick={() => setOpenDropdown(isOpen ? null : key)}
                       aria-expanded={isOpen}
@@ -114,7 +126,7 @@ export default function Header() {
                               prefetch={false}
                               aria-disabled={c.disabled}
                               tabIndex={c.disabled ? -1 : 0}
-                              className={`block px-4 py-2 transition focus:outline-none focus-visible:outline-none focus:ring-0 ${
+                              className={`block px-4 py-2 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#077784] ${
                                 c.disabled
                                   ? "cursor-not-allowed bg-gray-50 text-gray-400"
                                   : "text-[#172d42] hover:bg-[#ecf7f5] hover:text-[#075d65]"
@@ -187,8 +199,9 @@ export default function Header() {
 
           {/* Mobile Button */}
           <button
+            ref={mobileMenuRef}
             type="button"
-            className="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white p-2 text-gray-700 hover:bg-gray-50 focus:outline-none focus-visible:outline-none focus:ring-0 xl:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white p-2 text-gray-700 hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#077784] xl:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
@@ -231,9 +244,10 @@ export default function Header() {
                       className="overflow-hidden rounded-xl border border-gray-200"
                     >
                       <button
+                        ref={(node) => { mobileDropdownRefs.current[key] = node; }}
                         type="button"
                         aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between bg-gray-50 px-3 py-2 text-left text-sm font-semibold text-black focus:outline-none focus-visible:outline-none focus:ring-0"
+                        className="flex w-full items-center justify-between bg-gray-50 px-3 py-2 text-left text-sm font-semibold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#077784]"
                         onClick={() => setOpenDropdown(isOpen ? null : key)}
                       >
                         {item.label}
@@ -261,7 +275,7 @@ export default function Header() {
                               prefetch={false}
                               aria-disabled={c.disabled}
                               tabIndex={c.disabled ? -1 : 0}
-                              className={`block border-t border-gray-100 px-3 py-2 focus:outline-none focus-visible:outline-none focus:ring-0 ${
+                              className={`block border-t border-gray-100 px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#077784] ${
                                 c.disabled
                                   ? "cursor-not-allowed bg-gray-50 text-gray-400"
                                   : "text-black hover:bg-gray-50"

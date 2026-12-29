@@ -51,3 +51,4 @@
 }
 
 #refund-review .terms h3{font-size:1.17em!important;font-weight:700!important;line-height:1.35!important;margin:1em 0!important;}
+#refund-review .terms>section[id],#refund-review #policy{scroll-margin-top:96px!important}

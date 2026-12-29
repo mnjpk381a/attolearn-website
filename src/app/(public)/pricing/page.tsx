@@ -39,7 +39,7 @@ const smallPrint = [
   },
   {
     title: "Cancel any time",
-    copy: "Monthly plans stop at the end of the period you’ve paid for.",
+    copy: "Cancel renewal at any time. Paid access normally continues until the end of your current billing period.",
     image: "/images/pricing/small-print-icons/cancel-any-time.png",
   },
   {
@@ -164,6 +164,7 @@ export default function PricingPage() {
             <button
               key={id}
               type="button"
+              aria-pressed={audience === id}
               onClick={() => setAudience(id)}
               className={`flex h-14 items-center justify-center gap-4 border-[#0b7f87] font-bold sm:border-r last:border-r-0 ${audience === id ? "bg-[#056d77] text-white" : "bg-white text-[#075966]"} disabled:cursor-not-allowed`}
             >
@@ -176,6 +177,7 @@ export default function PricingPage() {
           <div className="mx-auto mt-8 flex w-fit rounded-full border border-[#0b7f87] bg-white p-1 text-sm font-bold">
             <button
               type="button"
+              aria-pressed={billingCycle === "monthly"}
               onClick={() => setBillingCycle("monthly")}
               className={`rounded-full px-5 py-2 ${billingCycle === "monthly" ? "bg-[#056d77] text-white" : "text-[#075966]"}`}
             >
@@ -183,6 +185,7 @@ export default function PricingPage() {
             </button>
             <button
               type="button"
+              aria-pressed={billingCycle === "annual"}
               onClick={() => setBillingCycle("annual")}
               className={`rounded-full px-5 py-2 ${billingCycle === "annual" ? "bg-[#056d77] text-white" : "text-[#075966]"}`}
             >
@@ -201,7 +204,8 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <div className="mx-auto mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
+            {!approvedFamily && <p className="mx-auto mt-5 max-w-xl text-center text-sm text-slate-600">Paid Family pricing is not available for this country yet. You can still start with Free Starter.</p>}
+            <div className={`mx-auto mt-8 grid gap-5 ${approvedFamily ? "max-w-4xl md:grid-cols-2" : "max-w-xl"}`}>
               <article className="flex min-h-105 flex-col rounded-xl border border-[#cbdde0] bg-white p-7 text-left shadow-[0_8px_24px_rgba(20,65,68,.06)]">
                 <h3 className="text-2xl font-extrabold text-[#075966]">
                   Free Starter
@@ -214,7 +218,7 @@ export default function PricingPage() {
                   {[
                     "One child on an ongoing free account",
                     "See how the parent view works",
-                    "Limited practice volume",
+                    "Unlimited practice within selected eligible topics",
                     "Upgrade whenever you’re ready",
                   ].map((item) => (
                     <li
@@ -283,7 +287,7 @@ export default function PricingPage() {
                   household needs it.
                 </p>
                 <p className="mt-4 text-sm text-slate-600">Paid checkout is pending verification of the offer, total and renewal terms.</p>
-                <button type="button" disabled className="mt-3 h-11 rounded-lg bg-[#e5eeee] px-5 font-bold text-[#52656b]">Start as a Paid Client</button>
+                <button type="button" disabled className="mt-3 h-11 rounded-lg bg-[#e5eeee] px-5 font-bold text-[#52656b]">Start a Paid Family Plan</button>
               </article>}
             </div>
 
@@ -346,11 +350,7 @@ export default function PricingPage() {
               Rates for Australia, the USA and the UK have not been set, and the
               school access plans are not reflected here yet.
             </p>
-            <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#f06d00]">
-              <BadgeInfo className="h-5 w-5" />
-              Non-Pakistan standalone rates and the three school access tiers
-              still to be confirmed
-            </p>
+            <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#f06d00]"><BadgeInfo className="h-5 w-5" />Other standalone offers are not available here yet.</p>
           </div>
         </div>
       </section>

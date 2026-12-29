@@ -1,6 +1,6 @@
 "use client";
 import { ChevronDown, Search } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { pricingCountries } from "@/lib/pricing";
 
 function Flag({ code, className }: { code: string; className: string }) {
@@ -28,14 +28,17 @@ export default function CountrySelector({
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const close = () => { setOpen(false); setSearch(""); requestAnimationFrame(() => triggerRef.current?.focus()); };
   const selected = pricingCountries.find((country) => country.code === value);
   const filtered = pricingCountries.filter((country) =>
     country.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
 
   return (
-    <div className="relative mx-auto mt-3 max-w-md text-left">
+    <div className="relative mx-auto mt-3 max-w-md text-left" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.preventDefault(); event.stopPropagation(); close(); } }}>
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -62,7 +65,7 @@ export default function CountrySelector({
             />
           </div>
           <div role="listbox" className="mt-1 max-h-56 overflow-y-auto">
-            <button type="button" role="option" aria-selected={value === "OTHER"} onClick={() => { onChange("OTHER"); setOpen(false); setSearch(""); }} className="flex w-full items-center rounded-md px-3 py-2 text-sm text-[#233443] hover:bg-teal-50">Other / not listed</button>
+            <button type="button" role="option" aria-selected={value === "OTHER"} onClick={() => { onChange("OTHER"); close(); }} className="flex w-full items-center rounded-md px-3 py-2 text-sm text-[#233443] hover:bg-teal-50">Other / not listed</button>
             {filtered.map((country) => (
               <button
                 key={country.code}
@@ -71,8 +74,7 @@ export default function CountrySelector({
                 aria-selected={country.code === selected?.code}
                 onClick={() => {
                   onChange(country.code);
-                  setOpen(false);
-                  setSearch("");
+                  close();
                 }}
                 className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm ${country.code === selected?.code ? "bg-[#076d76] text-white" : "text-[#233443] hover:bg-teal-50"}`}
               >
