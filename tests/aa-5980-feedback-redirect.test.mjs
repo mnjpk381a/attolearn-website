@@ -4,20 +4,21 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const config = read("next.config.ts").replace(/\s+/g, " ");
-const feedback = read("src/app/feedback/route.ts");
+const feedback = read("src/app/(public)/feedback/FeedbackForm.tsx");
+const feedbackApi = read("src/app/api/feedback/route.ts");
 const join = read("src/app/join/[code]/route.ts");
 const forward = read("src/lib/portal-forward.ts");
 
-// The website runs behind an IIS reverse proxy (ARR) that rewrites a redirect's host to attolearn.com, so an HTTP
-// redirect to al.attolearn.com looped back to itself on live (10 Dec). These links must forward with a 200 page.
-test("AA-5980 / AA-5926: /feedback and /join are not HTTP redirects any more", () => {
+// The website hosts feedback while private invitations still forward through a 200 page.
+test("AA-5980 / AA-5926: /feedback and /join are not HTTP redirects", () => {
   assert.doesNotMatch(config, /source: "\/feedback"/);
   assert.doesNotMatch(config, /source: "\/join\/:code"/);
 });
 
-test("AA-5980: attolearn.com/feedback forwards to the portal form, tagged as the website unless it names a source", () => {
-  assert.match(feedback, /forwardPage\(portalUrl\("\/feedback", query\), "Feedback & Help"\)/);
-  assert.match(feedback, /if \(!query\.get\("source"\)\) \{[\s\S]*?query\.set\("source", "website"\)/);
+test("AA-5980: website form uses website source and the existing public feedback service", () => {
+  assert.match(feedback, /useState\("website"\)/);
+  assert.match(feedback, /fetch\("\/api\/feedback"/);
+  assert.match(feedbackApi, /\/public\/feedback/);
 });
 
 test("LR-05: attolearn.com/join/<code> forwards to the portal invitation page with the code", () => {

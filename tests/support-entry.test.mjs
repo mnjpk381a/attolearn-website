@@ -11,16 +11,16 @@ test("the contact page no longer posts to a route that does not exist", () => {
   assert.doesNotMatch(page, /<form/);
   assert.match(page, /href=\{FEEDBACK_FORM_URL\}/);
   assert.match(page, /mailto:info@attolearn\.com/);
-  assert.match(page, /don&apos;t include passwords, sign-in codes, payment card details or information about a child/);
+  assert.match(page, /Please leave out passwords, sign-in codes, card details and personal information about a child/);
 });
 
-test("the feedback link opens the portal form tagged as website", () => {
-  assert.match(read("src/constants/support.ts"), /`\$\{AttoLearnAppUrl\}\/feedback\?source=website`/);
-  assert.match(read("src/constants/plans.ts"), /AttoLearnAppUrl = "https:\/\/al\.attolearn\.com"/);
+test("the feedback link opens the website form tagged as website", () => {
+  assert.match(read("src/constants/support.ts"), /FEEDBACK_FORM_URL = "\/feedback\?source=website"/);
+  assert.match(read("src/app/(public)/feedback/page.tsx"), /<FeedbackForm \/>/);
 });
 
 test("the footer Support column has a working help link and no dead Resources link", () => {
   const footer = read("src/components/Footer.tsx");
-  assert.match(footer, /<a href=\{FEEDBACK_FORM_URL\}[^>]*>\s*Help &amp; feedback/);
+  assert.match(footer, /\{ label: "Help & feedback", href: FEEDBACK_FORM_URL \}/);
   assert.doesNotMatch(footer, /Resources/);
 });

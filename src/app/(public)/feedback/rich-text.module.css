@@ -1,0 +1,97 @@
+/* AA-5980: feedback rich text editor, matched to the public form fields (growth-public.module.css). */
+
+.editor {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #cad7e1;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.editor:focus-within {
+  outline: 3px solid #0786ff;
+  outline-offset: 1px;
+}
+
+.invalid {
+  border-color: #a51d2d;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid #e3ebf1;
+  background: #f6f9fb;
+}
+
+.tool {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #1f2a44;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: #e8eff5;
+}
+
+.tool:focus-visible {
+  outline: 3px solid #0786ff;
+  outline-offset: 1px;
+}
+
+.tool[aria-pressed="true"] {
+  border-color: #b9cad8;
+  background: #dfe9f2;
+}
+
+.surface {
+  box-sizing: border-box;
+  min-height: 140px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+.surface ul,
+.surface ol,
+.rendered ul,
+.rendered ol {
+  margin: 4px 0;
+  padding-left: 24px;
+}
+
+/* The app's base styles remove list markers; put them back so lists read as lists. */
+.surface ul,
+.rendered ul {
+  list-style: disc outside;
+}
+
+.surface ol,
+.rendered ol {
+  list-style: decimal outside;
+}
+
+.rendered {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.rendered p {
+  margin: 0;
+}
+

@@ -1,7 +1,5 @@
-import { AttoLearnAppUrl } from "./plans";
-
 /**
- * LR-07 (AA-5928): the website has no contact backend; help requests and feedback go to the existing staff feedback
- * inbox (AA-5980) through the portal form, tagged as coming from the website. No second support system.
+ * The public website hosts the form. Submissions go to the existing AA-5980 service and staff inbox.
+ * The source query is entry metadata, separate from the platform selected in the form.
  */
-export const FEEDBACK_FORM_URL = `${AttoLearnAppUrl}/feedback?source=website`;
+export const FEEDBACK_FORM_URL = "/feedback?source=website";

@@ -40,9 +40,7 @@ const nextConfig: NextConfig = {
         destination: "/termsofservice",
         statusCode: 301,
       },
-      // LR-05 /join/:code and AA-5980 /feedback are not redirects: the IIS proxy rewrites a redirect's host back
-      // to attolearn.com and they looped. They're served by src/app/join/[code]/route.ts and
-      // src/app/feedback/route.ts, which forward the browser to the portal (src/lib/portal-forward.ts).
+      // /join/:code still forwards to the portal; /feedback is now a website page backed by AA-5980.
     ];
   },
   async headers() {
