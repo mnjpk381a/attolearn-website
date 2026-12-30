@@ -49,8 +49,8 @@ export default function Footer() {
       <div className="mx-auto max-w-[1232px] px-3 py-8 sm:px-4 lg:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div>
-            <Link href="/" prefetch={false} className="inline-flex">
-              <Image src="/images/EducationIcon/AttoLearn-Logo_footer.png" alt="AttoLearn" width={300} height={72} className="h-19 w-42 object-contain" />
+            <Link href="/" prefetch={false} className="inline-flex rounded-lg bg-white p-1.5">
+              <Image src="/brand/attolearn-portal-logo.png" alt="AttoLearn" width={480} height={172} className="h-auto w-42 object-contain" />
             </Link>
             <p className="mt-3 max-w-52 text-sm leading-6">
               Learning practice and evidence for families, tutors and tuition centres.

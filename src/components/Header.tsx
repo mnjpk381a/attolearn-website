@@ -68,10 +68,10 @@ export default function Header() {
             }}
           >
             <Image
-              src="/images/EducationIcon/AttoLearn_Logo.png"
+              src="/brand/attolearn-portal-logo.png"
               alt="AttoLearn"
-              width={300}
-              height={70}
+              width={480}
+              height={172}
               priority
               className="h-auto w-[120px] object-contain sm:w-[166px]"
             />
