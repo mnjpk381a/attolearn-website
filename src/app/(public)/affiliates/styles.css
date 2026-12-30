@@ -186,6 +186,12 @@
 #affiliate-page .aff-join-grid .aff-button-alt { flex:1 1 250px; }
 @media (max-width:700px) { #affiliate-page .aff-kit blockquote { min-height:0; } #affiliate-page .aff-join-grid .aff-button { white-space:normal; } }
 
+#affiliate-page .aff-country-choice { display:grid; gap:8px; margin-top:18px; }
+#affiliate-page .aff-country-choice label { font-weight:700; }
+#affiliate-page .aff-country-choice select { width:100%; min-height:44px; padding:9px; border:1px solid #beccd9; border-radius:8px; background:#fff; color:#14263e; font:inherit; }
+#affiliate-page .aff-country-choice .aff-country-suggestion,
+#affiliate-page .aff-country-choice .aff-market-note { margin:0; color:#43566b; font-size:14px; line-height:20px; }
+
 /* Match the approved hero typography inside the shared public typography layer. */
 @layer atto-public-system {
   .public-site #affiliate-page .aff-hero h1 {
