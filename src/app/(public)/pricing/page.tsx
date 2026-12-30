@@ -60,6 +60,15 @@ export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">(
     "monthly",
   );
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const role = new URLSearchParams(window.location.search).get("role");
+      if (role === "families" || role === "tutor" || role === "centre") {
+        setAudience(role);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   // Set once the visitor picks a country, so a slow lookup never overrides them.
   const countryChosen = useRef(false);
 
@@ -158,7 +167,7 @@ export default function PricingPage() {
         {!pricing && <p className="mt-3 text-sm text-slate-600">Local paid prices are not available for this selection. You can still choose a free account.</p>}
       </section>
 
-      <section className="site-container">
+      <section id="plan-roles" className="site-container scroll-mt-28">
         <div className="mx-auto grid max-w-3xl overflow-hidden rounded-xl border border-[#0b7f87] sm:grid-cols-3">
           {audiences.map(({ id, label, icon: Icon }) => (
             <button
