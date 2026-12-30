@@ -12,7 +12,9 @@ import AffiliateListings from "./AffiliateListings";
 type Country = AffiliateCountry;
 
 function joinHref(country: Country | null) {
-  return country ? `/join?role=affiliate&country=${encodeURIComponent(country)}` : "/join?role=affiliate";
+  return country && country !== "OTHER"
+    ? `https://al.attolearn.com/signup?role=affiliate&country=${encodeURIComponent(country)}`
+    : "#aff-country";
 }
 
 export default function AffiliatesPage() {
