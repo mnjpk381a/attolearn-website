@@ -32,5 +32,5 @@ export default function PolicyContent({ id, html }: { id: string; html: string }
     };
   }, []);
 
-  return <div ref={container} id={id} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={container} id={id} data-policy-content dangerouslySetInnerHTML={{ __html: html }} />;
 }

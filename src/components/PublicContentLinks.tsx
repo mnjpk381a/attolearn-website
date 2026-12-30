@@ -10,6 +10,9 @@ export default function PublicContentLinks({ children }: { children: ReactNode }
     const link = target.closest<HTMLAnchorElement>("a[href]");
     if (!link || !event.currentTarget.contains(link)) return;
 
+    // Policy contents and cross-references stay in the current tab.
+    if (link.closest("[data-policy-content]")) return;
+
     link.target = "_blank";
     link.rel = Array.from(new Set([...link.rel.split(/\s+/).filter(Boolean), "noopener", "noreferrer"])).join(" ");
   }

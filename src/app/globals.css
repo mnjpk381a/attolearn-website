@@ -10,6 +10,18 @@
   font-weight: 400;
 }
 
+/* Keep policy section focus visible without the browser's heading rectangle. */
+.public-site [data-policy-content] h2[tabindex="-1"]:focus {
+  outline: none !important;
+}
+
+.public-site [data-policy-content] h2[tabindex="-1"]:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: #176663;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 h1,
 h2,
 h3,
