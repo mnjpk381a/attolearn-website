@@ -49,8 +49,20 @@ export default function Footer() {
       <div className="mx-auto max-w-[1232px] px-3 py-8 sm:px-4 lg:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div>
-            <Link href="/" prefetch={false} className="inline-flex rounded-lg bg-white p-1.5">
-              <Image src="/brand/attolearn-portal-logo.png" alt="AttoLearn" width={480} height={172} className="h-auto w-42 object-contain" />
+            <Link href="/" prefetch={false} className="inline-flex">
+              <span className="relative block h-[68px] w-[190px]">
+                <Image src="/brand/attolearn-portal-logo.png" alt="AttoLearn" fill sizes="190px" className="object-contain" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-white"
+                  style={{
+                    maskImage: "url('/brand/attolearn-portal-logo.png')",
+                    maskSize: "100% 100%",
+                    maskRepeat: "no-repeat",
+                    clipPath: "polygon(25.5% 0, 100% 0, 100% 100%, 22.5% 100%, 22.5% 87%, 25.5% 71%)",
+                  }}
+                />
+              </span>
             </Link>
             <p className="mt-3 max-w-52 text-sm leading-6">
               Learning practice and evidence for families, tutors and tuition centres.
