@@ -120,3 +120,7 @@
 @media(min-width:768px){.public-site main.family-new h2{font-size:42px!important}}
 @media(min-width:1280px){.public-site .family-new .family-hero h1{font-size:48.5px!important}}
 .public-site .family-new p.family-kicker{font-weight:800!important}
+.public-site main.family-new .family-plan ul{padding-inline-start:22px;list-style:disc outside}
+.public-site main.family-new .family-plan ul > li{display:list-item;list-style-type:disc}
+.family-new .family-plan-actions{display:flex;flex-wrap:wrap;gap:10px}
+.family-new .family-plan-grid.single-plan{grid-template-columns:1fr}

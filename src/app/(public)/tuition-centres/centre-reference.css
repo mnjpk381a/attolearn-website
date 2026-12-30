@@ -1497,3 +1497,5 @@
 .public-site .centre-reference .plan:first-child li { list-style-type: disc; }
 .public-site .centre-reference .plan:first-child li::marker { color: #006d74; }
 .public-site .centre-reference .plan-free-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.public-site .centre-reference .plans-free-only{grid-template-columns:1fr}
+.public-site .centre-reference .plans-free-only > .plan{grid-column:1/-1;width:100%;max-width:none}

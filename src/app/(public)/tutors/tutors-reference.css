@@ -119,3 +119,6 @@ body{font-size:15px}a{color:#075f68}.wrap{width:min(1232px,calc(100% - 48px))}.n
   .public-site .tutor-reference .wrap { padding-inline: 24px; }
 }
 .public-site .tutor-reference .plan-paid button:disabled{background:#e5eeee!important;color:#52656b!important;border-color:#b9cbcb!important;box-shadow:none!important;cursor:not-allowed!important;opacity:1}
+.public-site .tutor-reference .plans-free-only{grid-template-columns:1fr}
+.public-site .tutor-reference .plan:first-child li{list-style-type:disc}
+.public-site .tutor-reference .plan-free-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
