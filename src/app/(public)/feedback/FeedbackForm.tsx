@@ -46,7 +46,7 @@ function validate(values: { category: string; platform: string; platformOther: s
   if (!values.platform) errors.platform = "Choose where you were using AttoLearn.";
   else if (values.platform === "other" && !values.platformOther.trim()) errors.platformOther = "Tell us briefly where.";
   if (!values.message.trim()) errors.message = "Please write your feedback or question.";
-  else if (values.message.trim().length > FEEDBACK_MESSAGE_MAX) errors.message = `Please keep your message to ${FEEDBACK_MESSAGE_MAX} characters.`;
+  else if (values.message.length > FEEDBACK_MESSAGE_MAX) errors.message = `Please keep your message to ${FEEDBACK_MESSAGE_MAX} characters, including formatting.`;
   if (!values.reply) errors.reply = "Choose how you would like us to respond.";
   if (values.reply === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = "Enter a valid email address.";
   if (values.reply === "whatsapp") {
@@ -162,6 +162,9 @@ export function FeedbackForm() {
   }
 
   const errorList = Object.entries(errors).filter(([, value]) => value);
+  const messageError = message.length > FEEDBACK_MESSAGE_MAX
+    ? `Please keep your message to ${FEEDBACK_MESSAGE_MAX} characters, including formatting.`
+    : errors.message;
 
   return (
     <div className="feedback-public">
@@ -228,10 +231,13 @@ export function FeedbackForm() {
                       <RichTextEditor
                         id={`${id}-message`}
                         value={message}
-                        onChange={setMessage}
+                        onChange={(next) => {
+                          setMessage(next);
+                          setErrors((current) => ({ ...current, message: undefined }));
+                        }}
                         labelledBy={`${id}-message-label`}
-                        describedBy={`${id}-tips ${id}-message-count${errors.message ? ` ${id}-message-error` : ""}`}
-                        invalid={Boolean(errors.message)}
+                        describedBy={`${id}-tips ${id}-message-count${messageError ? ` ${id}-message-error` : ""}`}
+                        invalid={Boolean(messageError)}
                         toolbarLabel="Message formatting"
                         placeholder="Type your message here…"
                       />
@@ -240,7 +246,7 @@ export function FeedbackForm() {
                       <span className="hint">Don’t include a child’s details, passwords, codes or payment information.</span>
                       <span id={`${id}-message-count`} className={`hint counter${message.length > FEEDBACK_MESSAGE_MAX ? " over" : ""}`} aria-live="polite">{message.length} / {FEEDBACK_MESSAGE_MAX.toLocaleString()} including formatting</span>
                     </div>
-                    {errors.message ? <span id={`${id}-message-error`} className="field-error">{errors.message}</span> : null}
+                    {messageError ? <span id={`${id}-message-error`} className="field-error" role="alert">{messageError}</span> : null}
                   </div>
                   <fieldset id={`${id}-reply`}>
                     <legend className="legend"><span aria-hidden="true" className="num">4</span>Would you like a reply?</legend>
@@ -253,7 +259,7 @@ export function FeedbackForm() {
                   </fieldset>
                   <label className="honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
                   {formError ? <p className="alert" role="alert">{formError}</p> : null}
-                  <div className="submission"><button className="submit" type="submit" disabled={busy}>{busy ? "Sending…" : "Send feedback"}</button></div>
+                  <div className="submission"><button className="submit" type="submit" data-busy={busy} disabled={busy || message.length > FEEDBACK_MESSAGE_MAX}>{busy ? "Sending…" : "Send feedback"}</button></div>
                 </form>
               </>
             )}

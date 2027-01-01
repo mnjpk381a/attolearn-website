@@ -40,7 +40,8 @@
 .feedback-public .conditional{margin:10px 0 0;}
 .feedback-public .conditional label{display:block;font-weight:760;margin-bottom:9px;}
 .feedback-public .conditional input{width:100%;}
-.feedback-public .submission .submit:disabled{opacity:.6;cursor:wait;}
+.feedback-public .submission .submit:disabled{opacity:.6;cursor:not-allowed;}
+.feedback-public .submission .submit[data-busy="true"]{cursor:wait;}
 
 /* Keep the website form aligned with the shared public header's content edges. */
 .feedback-public .site-main{max-width:1232px}
