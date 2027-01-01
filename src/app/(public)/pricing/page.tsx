@@ -14,13 +14,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import CountrySelector from "@/components/pricing/CountrySelector";
 import TutorCentrePlans from "@/components/pricing/TutorCentrePlans";
-import {
-  DEFAULT_COUNTRY_CODE,
-  PRICING_COUNTRY_STORAGE_KEY,
-  formatPrice,
-  getCountryPricing,
-  isPricedCountry,
-} from "@/lib/pricing";
+import { PRICING_COUNTRY_STORAGE_KEY, isListedCountry } from "@/lib/pricing";
+import { formatMinor, paidPlans, taxNote } from "@/lib/pricing/public-prices";
+import { usePublicPrices } from "@/lib/pricing/usePublicPrices";
 import { detectCountryCode } from "@/lib/pricing/detect";
 import { CentreJoinLink, FamilySignupLink, TutorJoinLink } from "@/constants/plans";
 
@@ -76,7 +72,7 @@ export default function PricingPage() {
     let cancelled = false;
 
     // A country the visitor chose before wins; otherwise detect it from their IP.
-    // Anything outside the priced markets leaves the default in place.
+    // Anywhere not listed leaves no country selected.
     async function resolveCountry() {
       let code = "";
       try {
@@ -86,7 +82,7 @@ export default function PricingPage() {
       }
       if (!code) code = await detectCountryCode();
       if (!cancelled && !countryChosen.current) {
-        setCountryCode(isPricedCountry(code) ? code.toUpperCase() : "OTHER");
+        setCountryCode(isListedCountry(code) ? code.toUpperCase() : "OTHER");
       }
     }
 
@@ -106,9 +102,12 @@ export default function PricingPage() {
     }
   }
 
-  const pricing = isPricedCountry(countryCode) ? getCountryPricing(countryCode) : null;
-  const approvedFamily = pricing?.code === DEFAULT_COUNTRY_CODE;
-  const price = (amount: number) => formatPrice(pricing?.currency ?? "AUD", amount);
+  const { status, prices, retry } = usePublicPrices(isListedCountry(countryCode) ? countryCode : null);
+  const familyMonthly = paidPlans(prices, "FAMILY", "month")[0];
+  const familyYearly = paidPlans(prices, "FAMILY", "year").find((offer) => !familyMonthly || offer.packageCode === familyMonthly.packageCode);
+  // The chosen period, or the one that is on sale.
+  const family = billingCycle === "monthly" ? familyMonthly ?? familyYearly : familyYearly ?? familyMonthly;
+  const otherFamily = family === familyMonthly ? familyYearly : familyMonthly;
   const freeSignup = audience === "families" ? FamilySignupLink : audience === "tutor" ? TutorJoinLink : CentreJoinLink;
   return (
     <main className="overflow-hidden bg-[#fffefb] text-[#092f3d]">
@@ -164,7 +163,11 @@ export default function PricingPage() {
           Your country
         </h2>
         <CountrySelector value={countryCode} onChange={selectCountry} />
-        {!pricing && <p className="mt-3 text-sm text-slate-600">Local paid prices are not available for this selection. You can still choose a free account.</p>}
+        <div aria-live="polite" className="mt-3 text-sm text-slate-600">
+          {status === "none" && <p>Choose your country to see paid plans. You can start free from anywhere.</p>}
+          {status === "loading" && <p>Loading prices…</p>}
+          {status === "error" && <p>Prices can’t be shown right now. You can still start free. <button type="button" onClick={retry} className="font-bold text-[#067b82] underline">Try again</button></p>}
+        </div>
       </section>
 
       <section id="plan-roles" className="site-container scroll-mt-28">
@@ -182,7 +185,7 @@ export default function PricingPage() {
             </button>
           ))}
         </div>
-        {audience === "families" && (
+        {audience === "families" && familyMonthly && familyYearly && (
           <div className="mx-auto mt-8 flex w-fit rounded-full border border-[#0b7f87] bg-white p-1 text-sm font-bold">
             <button
               type="button"
@@ -209,12 +212,12 @@ export default function PricingPage() {
                 One plan for the household
               </h2>
               <p className="mt-3 text-base text-slate-600 sm:text-lg">
-                Free Starter includes one child. {approvedFamily && <>The paid Family base includes up to three children.</>}
+                Free Starter includes one child. {family && <>The paid Family plan includes up to {family.includedLearners} children.</>}
               </p>
             </div>
 
-            {!approvedFamily && <p className="mx-auto mt-5 max-w-xl text-center text-sm text-slate-600">Paid Family pricing is not available for this country yet. You can still start with Free Starter.</p>}
-            <div className={`mx-auto mt-8 grid gap-5 ${approvedFamily ? "max-w-4xl md:grid-cols-2" : "max-w-xl"}`}>
+            {status === "ready" && !family && <p className="mx-auto mt-5 max-w-xl text-center text-sm text-slate-600">Paid Family pricing is not available for this country yet. You can still start with Free Starter.</p>}
+            <div className={`mx-auto mt-8 grid gap-5 ${family ? "max-w-4xl md:grid-cols-2" : "max-w-xl"}`}>
               <article className="flex min-h-105 flex-col rounded-xl border border-[#cbdde0] bg-white p-7 text-left shadow-[0_8px_24px_rgba(20,65,68,.06)]">
                 <h3 className="text-2xl font-extrabold text-[#075966]">
                   Free Starter
@@ -248,7 +251,7 @@ export default function PricingPage() {
                 </p>
               </article>
 
-              {approvedFamily && <article className="relative flex min-h-105 flex-col rounded-xl border-2 border-[#f5a000] bg-[#fffdf7] p-7 text-left shadow-[0_8px_24px_rgba(245,160,0,.08)]">
+              {family && <article className="relative flex min-h-105 flex-col rounded-xl border-2 border-[#f5a000] bg-[#fffdf7] p-7 text-left shadow-[0_8px_24px_rgba(245,160,0,.08)]">
                 <span className="absolute -top-4 left-7 rounded-full bg-[#f5a000] px-5 py-1.5 text-sm font-bold text-white">
                   Most popular
                 </span>
@@ -257,24 +260,19 @@ export default function PricingPage() {
                 </h3>
                 <p className="mt-1 flex items-end gap-2 text-[#075966]">
                   <span className="text-5xl font-extrabold">
-                    {price(
-                      billingCycle === "monthly"
-                        ? pricing!.family.monthly
-                        : pricing!.family.annual,
-                    )}
+                    {formatMinor(family.currencyCode, family.amountMinor)}
                   </span>
                   <span className="pb-1 text-base">
-                    {billingCycle === "monthly" ? "per month" : "per year"}
+                    per {family.billingPeriod}
                   </span>
                 </p>
                 <p className="text-base text-slate-700">
-                  {billingCycle === "monthly"
-                    ? `or ${price(pricing!.family.annual)} a year`
-                    : `or ${price(pricing!.family.monthly)} per month, billed monthly`}
+                  {otherFamily && `or ${formatMinor(otherFamily.currencyCode, otherFamily.amountMinor)} per ${otherFamily.billingPeriod}. `}
+                  {taxNote(family)}.
                 </p>
                 <ul className="mt-5 space-y-3">
                   {[
-                    "Up to 3 children included",
+                    `Up to ${family.includedLearners} children included`,
                     "All available subjects for your curriculum",
                     "Full adaptive learning and Today’s Best Step",
                     "Parent dashboard and progress reports",
@@ -292,8 +290,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <p className="mt-auto border-t border-slate-200 pt-5 text-sm text-slate-600">
-                  Up to 3 children included. Add another child whenever your
-                  household needs it.
+                  Add another child whenever your household needs it.
                 </p>
                 <p className="mt-4 text-sm text-slate-600">Paid checkout is pending verification of the offer, total and renewal terms.</p>
                 <button type="button" disabled className="mt-3 h-11 rounded-lg bg-[#e5eeee] px-5 font-bold text-[#52656b]">Start a Paid Family Plan</button>
@@ -333,7 +330,7 @@ export default function PricingPage() {
             </div>
           </div>
         ) : (
-          <TutorCentrePlans audience={audience} pricing={pricing?.code === "AU" ? pricing : null} />
+          <TutorCentrePlans audience={audience} plans={paidPlans(prices, audience === "tutor" ? "INDIVIDUAL_TUTOR" : "ORGANISATION", "month")} ready={status === "ready"} />
         )}
       </section>
 

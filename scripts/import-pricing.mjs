@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Regenerates src/data/pricing.json from the approved pricing workbook (AA-6005).
+// Regenerates docs/pricing/aa-6005-prices.json, a reference copy of the approved pricing workbook (AA-6005).
+// The website does not read it: people see only prices approved and published in the AttoLearn catalogue (AA-6268).
 //
 //   npm run pricing:import -- docs/pricing/AttoLearn_62_Country_Approved_Tutor_Centre_Pricing_10Nov2026.xlsx
 //
@@ -279,7 +280,7 @@ for (const [name, row] of review) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const output = resolve(here, "../src/data/pricing.json");
+const output = resolve(here, "../docs/pricing/aa-6005-prices.json");
 writeFileSync(
   output,
   `${JSON.stringify({ source: basename(input), story: "AA-6005", countries }, null, 2)}\n`,

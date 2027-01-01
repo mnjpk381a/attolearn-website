@@ -5,11 +5,6 @@ import {
   FamilyFriendsRequestLink,
   familyFriendsRequestsOpen,
 } from "@/constants/launch";
-import {
-  formatPrice,
-  getCountryPricing,
-  getPrivateInvitePricing,
-} from "@/lib/pricing";
 
 // LR-05 (AA-5926): the Tier 1 Family & Friends page, shared privately by founding members.
 // The request form, manual approval, activation and the 50% claim all live in the portal (AA-5168);
@@ -24,8 +19,6 @@ const card =
 
 export default function FamilyAndFriendsPage() {
   const open = familyFriendsRequestsOpen();
-  const au = getCountryPricing("AU");
-  const half = getPrivateInvitePricing("AU");
 
   return (
     <section className="bg-white">
@@ -116,15 +109,7 @@ export default function FamilyAndFriendsPage() {
           <p className="mt-3 text-sm text-slate-700">
             Open the link you were sent. Your family is approved for 50% off the
             Family package automatically, with no form or code.
-            {half ? (
-              <>
-                {" "}
-                In Australia that is {formatPrice(au.currency, half.monthly)} a
-                month or {formatPrice(au.currency, half.annual)} a year, instead
-                of {formatPrice(au.currency, au.family.monthly)} or{" "}
-                {formatPrice(au.currency, au.family.annual)}.
-              </>
-            ) : null}
+            {" "}The invitation page shows the exact price before you accept.
           </p>
           <p className="mt-3 text-sm text-slate-700">
             New subscriptions start at the 50% price. If you already pay for

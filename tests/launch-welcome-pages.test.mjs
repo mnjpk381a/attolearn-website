@@ -70,7 +70,9 @@ test("Tier 2 and ordinary referrals are told apart, with no cap, closing date, m
   );
   assert.match(familyFriendsText, /your price changes at your next\s+renewal/);
   assert.match(familyFriendsText, /does not include an extra free month/);
-  assert.match(familyFriendsText, /getPrivateInvitePricing\("AU"\)/);
+  // AA-6268: private amounts never appear on the public site; the invitation itself shows them.
+  assert.match(familyFriendsText, /invitation page shows the exact price before you accept/);
+  assert.doesNotMatch(familyFriendsText, /getPrivateInvitePricing|6\.50|62\.50/);
   assert.match(
     familyFriendsText,
     /Free memberships\s+don&apos;t earn referral rewards/,

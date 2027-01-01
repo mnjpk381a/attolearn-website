@@ -6,126 +6,64 @@ import {
   GraduationCap,
   Users,
 } from "lucide-react";
-import { type CountryPricing, formatPrice } from "@/lib/pricing";
+import { type PublicOffer, formatMinor, taxNote } from "@/lib/pricing/public-prices";
 import { CentreJoinLink, TutorJoinLink } from "@/constants/plans";
 
-type PlanCard = {
-  title: string;
-  price: number;
-  capacity: string;
-  features: string[];
-  bestFor: string;
-  popular?: boolean;
+type PlanCopy = { features: string[]; bestFor: string; popular?: boolean };
+
+// NOTE (AA-6005): the feature bullets for Tutor Lite and the three Centre plans are drafted from the
+// existing page copy and still need Product Owner sign-off. Names, prices and student limits come from the
+// catalogue; this copy is matched by student limit, and a plan without a match shows none.
+const tutorCopy: Record<number, PlanCopy> = {
+  5: {
+    features: ["Create learner profiles", "Assign practice and revision", "Basic diagnostic dashboard", "Basic reports"],
+    bestFor: "Best for a tutor with a handful of students.",
+  },
+  10: {
+    features: ["Create learner profiles", "Assign practice and revision", "Basic diagnostic dashboard", "Basic reports"],
+    bestFor: "Best for a tutor building a regular practice.",
+  },
+  25: {
+    features: ["Everything in Starter", "Full diagnostic dashboard", "Standard reports", "Room to grow without changing plan"],
+    bestFor: "Best for an established tutor.",
+    popular: true,
+  },
+  50: {
+    features: ["Everything in Growth", "Advanced reports", "Priority support", "Highest published tier capacity"],
+    bestFor: "Best for a high-volume tutor.",
+  },
 };
 
-// NOTE (AA-6005): prices and student capacities are approved. The feature
-// bullets for Tutor Lite and the three Centre plans are drafted from the
-// existing page copy and still need Product Owner sign-off.
-function tutorPlans(pricing: CountryPricing): PlanCard[] {
-  return [
-    {
-      title: "Tutor Lite",
-      price: pricing.tutor.lite,
-      capacity: "5 active students",
-      features: [
-        "Create learner profiles",
-        "Assign practice and revision",
-        "Basic diagnostic dashboard",
-        "Basic reports",
-      ],
-      bestFor: "Best for a tutor with a handful of students.",
-    },
-    {
-      title: "Tutor Starter",
-      price: pricing.tutor.starter,
-      capacity: "10 active students",
-      features: [
-        "Create learner profiles",
-        "Assign practice and revision",
-        "Basic diagnostic dashboard",
-        "Basic reports",
-      ],
-      bestFor: "Best for a tutor building a regular practice.",
-    },
-    {
-      title: "Tutor Growth",
-      price: pricing.tutor.growth,
-      capacity: "25 active students",
-      features: [
-        "Everything in Starter",
-        "Full diagnostic dashboard",
-        "Standard reports",
-        "Room to grow without changing plan",
-      ],
-      bestFor: "Best for an established tutor.",
-      popular: true,
-    },
-    {
-      title: "Tutor Pro",
-      price: pricing.tutor.pro,
-      capacity: "50 active students",
-      features: [
-        "Everything in Growth",
-        "Advanced reports",
-        "Priority support",
-        "Highest published tier capacity",
-      ],
-      bestFor: "Best for a high-volume tutor.",
-    },
-  ];
-}
-
-function centrePlans(pricing: CountryPricing): PlanCard[] {
-  return [
-    {
-      title: "Centre Starter",
-      price: pricing.centre.starter,
-      capacity: "10 active students",
-      features: [
-        "Several tutors, one workspace",
-        "Staff accounts and role-based access",
-        "Learner allocation across tutors",
-        "Learning history stays with the centre",
-      ],
-      bestFor: "Best for a small or newly opened centre.",
-    },
-    {
-      title: "Centre Growth",
-      price: pricing.centre.growth,
-      capacity: "25 active students",
-      features: [
-        "Everything in Centre Starter",
-        "Full diagnostic dashboard",
-        "Standard reports",
-        "Shared assessment from one question bank",
-      ],
-      bestFor: "Best for a growing centre.",
-      popular: true,
-    },
-    {
-      title: "Centre Pro",
-      price: pricing.centre.pro,
-      capacity: "50 active students",
-      features: [
-        "Everything in Centre Growth",
-        "Advanced reports",
-        "Priority support",
-        "Highest published tier capacity",
-      ],
-      bestFor: "Best for an established centre.",
-    },
-  ];
-}
+const centreCopy: Record<number, PlanCopy> = {
+  10: {
+    features: ["Several tutors, one workspace", "Staff accounts and role-based access", "Learner allocation across tutors", "Learning history stays with the centre"],
+    bestFor: "Best for a small or newly opened centre.",
+  },
+  25: {
+    features: ["Everything in Centre Starter", "Full diagnostic dashboard", "Standard reports", "Shared assessment from one question bank"],
+    bestFor: "Best for a growing centre.",
+    popular: true,
+  },
+  50: {
+    features: ["Everything in Centre Growth", "Advanced reports", "Priority support", "Highest published tier capacity"],
+    bestFor: "Best for an established centre.",
+  },
+};
 
 export default function TutorCentrePlans({
   audience,
-  pricing,
+  plans,
+  ready,
 }: {
   audience: "tutor" | "centre";
-  pricing: CountryPricing | null;
+  /** Monthly paid plans on sale in the chosen country. */
+  plans: PublicOffer[];
+  /** False while prices are loading or can’t be read, so "not available" is only said when it is known. */
+  ready: boolean;
 }) {
   const isTutor = audience === "tutor";
-  const plans = pricing ? (isTutor ? tutorPlans(pricing) : centrePlans(pricing)) : [];
+  const copy = isTutor ? tutorCopy : centreCopy;
+  const onSale = plans.length > 0;
 
   return (
     <div className="mt-9">
@@ -193,12 +131,12 @@ export default function TutorCentrePlans({
         </div>
       )}
 
-      {pricing ? <div
+      {onSale ? <div
         className={`mt-7 grid gap-5 sm:grid-cols-2 ${isTutor ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
       >
-        {plans.map((plan) => (
+        {plans.map((offer) => ({ offer, ...(copy[offer.includedLearners] ?? { features: [], bestFor: "" }) })).map((plan) => (
           <article
-            key={plan.title}
+            key={plan.offer.packageCode}
             className={`relative flex min-h-92 flex-col rounded-xl bg-white p-7 text-left shadow-[0_8px_24px_rgba(20,65,68,.06)] ${plan.popular ? "border-2 border-[#f5a000] bg-[#fffdf7]" : "border border-[#cbdde0]"}`}
           >
             {plan.popular && (
@@ -207,15 +145,15 @@ export default function TutorCentrePlans({
               </span>
             )}
             <h3 className="text-xl font-extrabold text-[#075966]">
-              {plan.title}
+              {plan.offer.packageName}
             </h3>
             <p className="mt-1 flex flex-wrap items-end gap-1 text-[#075966]">
               <span className="text-3xl font-extrabold">
-                {formatPrice(pricing.currency, plan.price)}
+                {formatMinor(plan.offer.currencyCode, plan.offer.amountMinor)}
               </span>
               <span className="pb-1 text-sm font-bold">/mo</span>
             </p>
-            <p className="text-sm text-slate-600">{plan.capacity}</p>
+            <p className="text-sm text-slate-600">{plan.offer.includedLearners} active students. {taxNote(plan.offer)}.</p>
             <ul className="mt-5 space-y-3">
               {plan.features.map((feature) => (
                 <li
@@ -235,17 +173,17 @@ export default function TutorCentrePlans({
             <button type="button" disabled className="mt-4 h-11 rounded-lg bg-[#e5eeee] px-4 font-bold text-[#52656b]" title="Checkout pending verification">Start a Paid {isTutor ? "Tutor" : "Centre"} Plan</button>
           </article>
         ))}
-      </div> : <p className="mt-6 text-center text-sm text-slate-600">Local paid prices are not available for the selected country.</p>}
+      </div> : ready && <p className="mt-6 text-center text-sm text-slate-600">Paid plans are not available for the selected country yet.</p>}
 
-      {pricing && <p className="mt-5 text-center text-sm text-slate-600">
-        Prices are per month in {pricing.currency}, billed monthly.{" "}
+      {onSale && <p className="mt-5 text-center text-sm text-slate-600">
+        Prices are per month in {plans[0].currencyCode}, billed monthly.{" "}
         {isTutor ? "Teaching" : "Managing"} more than 50 active students?{" "}
         <Link href="/contact" className="font-bold text-[#067b82] underline">
           Talk to us
         </Link>{" "}
         about a larger arrangement.
       </p>}
-      {pricing && <p className="mt-2 text-center text-sm text-slate-600">Paid checkout will open when each offer, payment route and renewal total is verified. Free signup is available now.</p>}
+      {onSale && <p className="mt-2 text-center text-sm text-slate-600">Paid checkout will open when each offer, payment route and renewal total is verified. Free signup is available now.</p>}
 
       <div className="mt-7 flex flex-col gap-5 rounded-xl border border-[#f4cf87] bg-[#fffaf0] p-6 text-left sm:flex-row sm:items-center">
         <span className="grid size-18 shrink-0 place-items-center rounded-full bg-[#fff1c9] text-[#e28a00]">
