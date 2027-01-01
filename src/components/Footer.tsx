@@ -59,7 +59,7 @@ export default function Footer() {
                     maskImage: "url('/brand/attolearn-portal-logo.png')",
                     maskSize: "100% 100%",
                     maskRepeat: "no-repeat",
-                    clipPath: "polygon(25.5% 0, 100% 0, 100% 100%, 22.5% 100%, 22.5% 87%, 25.5% 71%)",
+                    clipPath: "polygon(25.5% 0, 58% 0, 58% 100%, 22.5% 100%, 22.5% 87%, 25.5% 71%)",
                   }}
                 />
               </span>
