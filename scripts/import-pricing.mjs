@@ -284,4 +284,9 @@ writeFileSync(
   output,
   `${JSON.stringify({ source: basename(input), story: "AA-6005", countries }, null, 2)}\n`,
 );
+// The website only ships the country list. Prices shown to visitors come from the approved catalogue (AA-6268).
+writeFileSync(
+  resolve(here, "../src/data/pricing-countries.json"),
+  `${JSON.stringify(countries.map(({ code, name }) => ({ code, name })), null, 2)}\n`,
+);
 console.log(`wrote ${countries.length} countries to ${output}`);
